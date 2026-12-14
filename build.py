@@ -12,6 +12,9 @@ This script reads posts.json (the list of every blog post) and updates:
   - <path>/level-*/lesson*.html        (breadcrumb JSON-LD, see LESSON_FOLDERS)
   - tool pages in TOOL_PAGES          (SoftwareApplication JSON-LD)
 
+The lesson lists on learn.html (one per path card) and learn/<path>.html are
+rebuilt from each lesson page's own <h1>, so lesson titles can't drift apart.
+
 It also checks every page's links: any link whose text mentions "generator"
 and points at the homepage or old /generator goes to GENERATOR_URL, the logo
 goes to HOME_URL, and Cookie Preferences gets a real fallback. Any link left
@@ -629,6 +632,89 @@ def build_site_schema():
 
 
 # ---------------------------------------------------------------------------
+# Lesson lists on /learn and /learn/<path>
+# ---------------------------------------------------------------------------
+# The single source of truth is each lesson's own <h1> ("Lesson 4: Spanning
+# Columns" -> "Spanning Columns"). Change a lesson's heading, run the build,
+# and /learn and the path page both follow. There is no separate list to edit.
+
+LEVEL_NAMES = {1: "The Basics", 2: "Real Layouts", 3: "Advanced Techniques"}
+
+
+def path_lessons(folder):
+    """[{level, num, title, href}] for one path, in lesson order, read from the lesson pages."""
+    lessons = []
+    folder_path = os.path.join(ROOT, folder)
+    for level in sorted(os.listdir(folder_path)):
+        m_level = re.fullmatch(r"level-(\d+)", level)
+        if not m_level:
+            continue
+        for name in os.listdir(os.path.join(folder_path, level)):
+            m_num = re.fullmatch(r"lesson(\d+)\.html", name)
+            if not m_num:
+                continue
+            h1 = h1_text(read_file(os.path.join(folder_path, level, name))) or ""
+            title = re.sub(r"^Lesson\s+\d+\s*:\s*", "", h1).strip()
+            if not title:
+                print(f"  WARNING: no <h1> in {folder}/{level}/{name} - left out of the lesson lists.")
+                continue
+            lessons.append({"level": int(m_level.group(1)), "num": int(m_num.group(1)), "title": title,
+                            "href": f"{folder}/{level}/lesson{m_num.group(1)}"})
+    return sorted(lessons, key=lambda l: l["num"])
+
+
+def render_path_page_rows(lessons, level):
+    return "\n".join(
+        f'          <a class="lesson-row" href="../{l["href"]}"><div class="lesson-num">{l["num"]}</div>'
+        f'<div class="lesson-title">{html.escape(l["title"], quote=False)}</div>'
+        f'<span class="lesson-row-arrow">&rarr;</span></a>'
+        for l in lessons if l["level"] == level)
+
+
+def render_learn_card_lessons(lessons):
+    """Collapsible lesson list for a path card on /learn. Only Level 1 is linked."""
+    out = ['        <details class="path-lessons">',
+           f'          <summary>See all {len(lessons)} lessons</summary>']
+    for level in sorted({l["level"] for l in lessons}):
+        label = ("" if level == 1 else
+                 f' <span class="unlock-label">Unlocks after Level {level - 1}</span>')
+        out.append(f'          <div class="path-lessons-level">Level {level}: {LEVEL_NAMES.get(level, "")}{label}</div>')
+        out.append(f'          <ol class="path-lessons-list" start="{min(l["num"] for l in lessons if l["level"] == level)}">')
+        for l in lessons:
+            if l["level"] != level:
+                continue
+            title = html.escape(l["title"], quote=False)
+            out.append(f'            <li><a href="{l["href"]}">{title}</a></li>' if level == 1
+                       else f'            <li>{title}</li>')
+        out.append("          </ol>")
+    out.append("        </details>")
+    return "\n".join(out)
+
+
+def build_learn_pages():
+    learn_path = os.path.join(ROOT, "learn.html")
+    learn = read_file(learn_path)
+    learn_flags = []
+    for folder in LESSON_FOLDERS:
+        lessons = path_lessons(folder)
+        if len(lessons) != 9:
+            print(f"  WARNING: {folder} path has {len(lessons)} lessons (expected 9).")
+
+        page_path = os.path.join(ROOT, "learn", f"{folder}.html")
+        page = read_file(page_path)
+        flags = []
+        for level in (1, 2, 3):
+            page, ok = replace_between(page, f"LESSONS_L{level}", render_path_page_rows(lessons, level), page_path)
+            flags.append(ok)
+        write_if_changed(page_path, page, flags)
+
+        learn, ok = replace_between(learn, f"PATH_LESSONS_{folder.upper()}",
+                                    render_learn_card_lessons(lessons), learn_path)
+        learn_flags.append(ok)
+    write_if_changed(learn_path, learn, learn_flags)
+
+
+# ---------------------------------------------------------------------------
 # Site-wide links (generator, logo, cookie preferences) on every page
 # ---------------------------------------------------------------------------
 
@@ -721,6 +807,9 @@ def main():
 
     print("Checking site-wide links and AdSense loader ...")
     build_site_links()
+
+    print("Updating lesson lists on /learn and /learn/<path> (from lesson <h1>s) ...")
+    build_learn_pages()
 
     print("Updating blog.html ...")
     build_hub(posts)
