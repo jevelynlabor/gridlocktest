@@ -47,25 +47,47 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "The 5 most common CSS Grid mistakes and how to fix them",
-  "description": "Learn what causes the five most common CSS Grid problems and how Grid Detective helps you find and fix them.",
-  "image": "https://gridlock-holmes.com/assets/images/blog/5-most-common-css-grid-mistakes.png",
-  "datePublished": "2026-09-17",
-  "author": {
-    "@type": "Person",
-    "name": "Jon Ellisdon",
-    "url": "https://gridlock-holmes.com/about#jon-ellisdon"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "Gridlock Holmes",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://gridlock-holmes.com/assets/images/gholmes.png"
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "The 5 most common CSS Grid mistakes and how to fix them",
+      "description": "Learn what causes the five most common CSS Grid problems and how Grid Detective helps you find and fix them.",
+      "image": "https://gridlock-holmes.com/assets/images/blog/5-most-common-css-grid-mistakes.png",
+      "datePublished": "2026-09-17",
+      "dateModified": "2026-09-17",
+      "mainEntityOfPage": "https://gridlock-holmes.com/blog/css-grid-mistakes",
+      "author": {
+        "@type": "Person",
+        "name": "Jon Ellisdon",
+        "url": "https://gridlock-holmes.com/about#jon-ellisdon"
+      },
+      "publisher": {
+        "@id": "https://gridlock-holmes.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://gridlock-holmes.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://gridlock-holmes.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "The 5 most common CSS Grid mistakes and how to fix them"
+        }
+      ]
     }
-  },
-  "mainEntityOfPage": "https://gridlock-holmes.com/blog/css-grid-mistakes"
+  ]
 }
 </script>
 <!-- /BUILD:ARTICLE_SCHEMA -->

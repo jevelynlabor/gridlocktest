@@ -47,25 +47,47 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "How CSS Minmax Stops Your Grid From Falling Apart",
-  "description": "minmax() stops feeling like magic CSS once you understand what its two values control, and how it interacts with auto-fit.",
-  "image": "https://gridlock-holmes.com/assets/images/blog/minmax-stops-your-css-grid.png",
-  "datePublished": "2026-10-08",
-  "author": {
-    "@type": "Person",
-    "name": "Jon Ellisdon",
-    "url": "https://gridlock-holmes.com/about#jon-ellisdon"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "Gridlock Holmes",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://gridlock-holmes.com/assets/images/gholmes.png"
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "How CSS Minmax Stops Your Grid From Falling Apart",
+      "description": "minmax() stops feeling like magic CSS once you understand what its two values control, and how it interacts with auto-fit.",
+      "image": "https://gridlock-holmes.com/assets/images/blog/minmax-stops-your-css-grid.png",
+      "datePublished": "2026-10-08",
+      "dateModified": "2026-10-08",
+      "mainEntityOfPage": "https://gridlock-holmes.com/blog/css-minmax-grid",
+      "author": {
+        "@type": "Person",
+        "name": "Jon Ellisdon",
+        "url": "https://gridlock-holmes.com/about#jon-ellisdon"
+      },
+      "publisher": {
+        "@id": "https://gridlock-holmes.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://gridlock-holmes.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://gridlock-holmes.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How CSS Minmax Stops Your Grid From Falling Apart"
+        }
+      ]
     }
-  },
-  "mainEntityOfPage": "https://gridlock-holmes.com/blog/css-minmax-grid"
+  ]
 }
 </script>
 <!-- /BUILD:ARTICLE_SCHEMA -->

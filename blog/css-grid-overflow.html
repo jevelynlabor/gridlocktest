@@ -47,25 +47,47 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "Why Your CSS Grid Is Overflowing",
-  "description": "CSS Grid spilling outside the page or causing horizontal scrolling? Find the most common causes of Grid overflow and see exactly how to fix them.",
-  "image": "https://gridlock-holmes.com/assets/images/blog/css-grid-is-overflowing.png",
-  "datePublished": "2026-10-29",
-  "author": {
-    "@type": "Person",
-    "name": "Jon Ellisdon",
-    "url": "https://gridlock-holmes.com/about#jon-ellisdon"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "Gridlock Holmes",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://gridlock-holmes.com/assets/images/gholmes.png"
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Why Your CSS Grid Is Overflowing",
+      "description": "CSS Grid spilling outside the page or causing horizontal scrolling? Find the most common causes of Grid overflow and see exactly how to fix them.",
+      "image": "https://gridlock-holmes.com/assets/images/blog/css-grid-is-overflowing.png",
+      "datePublished": "2026-10-29",
+      "dateModified": "2026-10-29",
+      "mainEntityOfPage": "https://gridlock-holmes.com/blog/css-grid-overflow",
+      "author": {
+        "@type": "Person",
+        "name": "Jon Ellisdon",
+        "url": "https://gridlock-holmes.com/about#jon-ellisdon"
+      },
+      "publisher": {
+        "@id": "https://gridlock-holmes.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://gridlock-holmes.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://gridlock-holmes.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Why Your CSS Grid Is Overflowing"
+        }
+      ]
     }
-  },
-  "mainEntityOfPage": "https://gridlock-holmes.com/blog/css-grid-overflow"
+  ]
 }
 </script>
 <!-- /BUILD:ARTICLE_SCHEMA -->
