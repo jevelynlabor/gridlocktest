@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Consent defaults: must load first -->
+<script src="/assets/js/consent.js"></script>
 <!-- Start cookieyes banner -->
 <script id="cookieyes" type="text/javascript" src="https://cdn-cookieyes.com/client_data/35c6fcf64978007000e27f90e2d70d62/script.js"></script>
 <!-- End cookieyes banner -->
@@ -75,7 +77,7 @@
       <a href="./">Home</a><span class="sep">/</span><span class="current">Cookie Policy</span>
     </div>
     <h1>Cookie Policy</h1>
-    <div class="author-row"><span>Last updated: April 15, 2026</span></div>
+    <div class="author-row"><span>Last updated: 14 December 2026</span></div>
   </div>
 </section>
 
@@ -99,10 +101,11 @@
             <tr><th>Technology</th><th>Purpose</th><th>Duration</th><th>Type</th></tr>
           </thead>
           <tbody>
-            <tr><td>gridlock-current-student</td><td>Stores your student login username so progress can be tracked on shared computers</td><td>Until cleared</td><td>localStorage</td></tr>
-            <tr><td>gridlock-level-1, -2, -3</td><td>Tracks which lessons you have completed in each level</td><td>Until cleared</td><td>localStorage</td></tr>
+            <tr><td>gridlock-current-student</td><td>Stores your optional student profile (username and optional password) on your device only, so progress can be tracked on shared computers. Never sent to our servers.</td><td>Until cleared</td><td>localStorage</td></tr>
+            <tr><td>gridlock-level-1, -2, -3 (and the -js-, -scss- and -tailwind- versions)</td><td>Tracks which lessons you have completed in each level</td><td>Until cleared</td><td>localStorage</td></tr>
             <tr><td>gridlock-game-unlocked</td><td>Records whether the reward game has been unlocked</td><td>Until cleared</td><td>localStorage</td></tr>
-            <tr><td>gh-cookie-consent</td><td>Remembers your cookie consent preferences</td><td>6 months</td><td>localStorage</td></tr>
+            <tr><td>gridlock-saved, preferred-layout, grid-density</td><td>Remembers grid layouts you choose to save and your display settings in the tools</td><td>Until cleared</td><td>localStorage</td></tr>
+            <tr><td>CookieYes consent record</td><td>Set by CookieYes, our consent management platform, to remember your cookie choices</td><td>Set by CookieYes</td><td>Cookie</td></tr>
           </tbody>
         </table>
       </div>
@@ -123,28 +126,28 @@
       <p>You can opt out of Google Analytics on all websites by installing the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics Opt-out Browser Add-on</a>.</p>
 
       <h3>2.3 Advertising Cookies (Consent Required)</h3>
-      <p>These are used by advertising networks to serve relevant advertisements. They are only set if you consent.</p>
+      <p>Gridlock Holmes shows adverts through Google AdSense to keep the Site free. The adverts are <strong>non-personalised</strong>: they are chosen from the content of the page you are viewing, not from your browsing history. We do not use interest-based advertising, profiling or remarketing. Google still uses cookies for the purposes below. They are only set if you consent.</p>
       <div class="compare-table-wrap">
         <table class="compare-table">
           <thead>
             <tr><th>Cookie</th><th>Provider</th><th>Purpose</th><th>Duration</th></tr>
           </thead>
           <tbody>
-            <tr><td>Various</td><td>Google AdSense</td><td>Serves and personalises advertisements based on browsing activity</td><td>Varies</td></tr>
+            <tr><td>Various</td><td>Google AdSense</td><td>Serves non-personalised adverts, limits how often you see the same advert (frequency capping), measures advert performance and helps prevent fraud</td><td>Varies</td></tr>
           </tbody>
         </table>
       </div>
-      <p>You can manage Google ad personalisation at <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">Google Ad Settings</a>.</p>
+      <p>Third-party vendors, including Google, use cookies to serve ads on this Site. You can manage your Google advertising settings at <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">Google Ads Settings</a>, and opt out of some third-party vendors' use of cookies at <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">www.aboutads.info/choices</a> or, in the UK and EU, <a href="https://www.youronlinechoices.eu/" target="_blank" rel="noopener">www.youronlinechoices.eu</a>. See section 6 of our <a href="privacy">Privacy Policy</a> for more detail.</p>
 
       <h2>3. Your Consent</h2>
-      <p>When you first visit the Site, you will see a cookie consent banner that allows you to:</p>
+      <p>We use <strong>CookieYes</strong> as our consent management platform. When you first visit the Site, you will see a CookieYes cookie banner that allows you to:</p>
       <ul>
         <li><strong>Accept all cookies</strong> - enables analytics and advertising cookies</li>
         <li><strong>Reject non-essential cookies</strong> - only strictly necessary technologies will be used</li>
         <li><strong>Manage preferences</strong> - choose which categories of cookies to allow</li>
       </ul>
-      <p>Non-essential cookies are <strong>not set until you give consent</strong>. Your consent preference is stored in localStorage and lasts for 6 months, after which you will be asked again.</p>
-      <p>You can change your cookie preferences at any time by clicking the "Cookie Preferences" link in the Site footer.</p>
+      <p>Non-essential cookies are <strong>not set until you give consent</strong>. If you reject advertising cookies, no adverts are shown. Your choices are passed to Google using Google Consent Mode. CookieYes remembers your choice, and you will be asked again when it expires or when we change the cookies we use.</p>
+      <p>You can change or withdraw your consent at any time by clicking the "Cookie Preferences" link in the Site footer.</p>
 
       <h2>4. How to Delete Cookies</h2>
       <p>You can delete cookies and clear localStorage at any time through your browser settings. Here is how to do it in common browsers:</p>
@@ -166,7 +169,8 @@
       <p>We encourage you to review the privacy and cookie policies of these third parties.</p>
 
       <h2>6. Children's Privacy</h2>
-      <p>Gridlock Holmes is designed to be used in educational settings, including by young people. We do not set non-essential cookies for users who have not consented. The localStorage data used for learning progress does not contain personal information beyond an optional username chosen by the student, and this data is never transmitted to our servers. Teachers and parents should be aware that Google Analytics and AdSense cookies, if consented to, may collect data as described in section 2.</p>
+      <p>Gridlock Holmes is an educational site for students of all ages, including children. Younger learners should use it with support from a parent, guardian or teacher where appropriate. We do not set non-essential cookies for users who have not consented. Because children use the Site, we only show non-personalised adverts, with no profiling, interest-based advertising or remarketing.</p>
+      <p>The optional student profile (a username and optional password) and learning progress are saved only in the student's own browser and are never sent to our servers. Students should use a nickname rather than their real name and should never reuse a password from another site. Teachers and parents should be aware that Google Analytics and AdSense cookies, if consented to, may collect data as described in section 2.</p>
 
       <h2>7. Your Rights Under UK GDPR and PECR</h2>
       <p>Under the UK General Data Protection Regulation (UK GDPR) and the Privacy and Electronic Communications Regulations (PECR), you have the right to:</p>
@@ -198,7 +202,7 @@
   <div class="footer-inner">
     <div class="footer-logo">&copy; 2026 <strong>Gridlock Holmes</strong>. Built in the UK. Free CSS Grid tools and learning.</div>
     <div class="footer-links">
-      <a href="privacy">Privacy Policy</a><a href="terms">Terms</a><a href="cookies">Cookie Policy</a>
+      <a href="privacy">Privacy Policy</a><a href="terms">Terms</a><a href="cookies">Cookie Policy</a><a href="#" class="cky-banner-element" onclick="return false;">Cookie Preferences</a>
       <a href="contact">Contact</a><a href="blog">Blog</a>
       <a href="css-grid-cheat-sheet">CSS Grid Cheat Sheet</a>
       <a href="glossary">Glossary</a>

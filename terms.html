@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Consent defaults: must load first -->
+<script src="/assets/js/consent.js"></script>
 <!-- Start cookieyes banner -->
 <script id="cookieyes" type="text/javascript" src="https://cdn-cookieyes.com/client_data/35c6fcf64978007000e27f90e2d70d62/script.js"></script>
 <!-- End cookieyes banner -->
@@ -75,7 +77,7 @@
       <a href="./">Home</a><span class="sep">/</span><span class="current">Terms of Service</span>
     </div>
     <h1>Terms of Service</h1>
-    <div class="author-row"><span>Last updated: October 30, 2026</span></div>
+    <div class="author-row"><span>Last updated: 14 December 2026</span></div>
   </div>
 </section>
 
@@ -147,9 +149,11 @@
       <ul>
         <li><strong>Netlify</strong> - website hosting and content delivery;</li>
         <li><strong>Tailwind CSS CDN</strong> - front-end styling framework; and</li>
-        <li><strong>Google Analytics</strong> - website usage analytics, if enabled.</li>
+        <li><strong>Google Analytics</strong> - website usage analytics, only if you consent;</li>
+        <li><strong>Google AdSense</strong> - non-personalised advertising that helps keep the Site free; and</li>
+        <li><strong>CookieYes</strong> - cookie banner and consent management.</li>
       </ul>
-      <p>Google AdSense is not currently implemented on Gridlock Holmes. We are applying to participate in the programme, and no Google AdSense advertisements are currently served on the Site. If advertising is introduced, relevant advertising technologies may use cookies and similar technologies in accordance with the applicable service providers' policies, our <a href="privacy">Privacy Policy</a>, our cookie disclosures and applicable law.</p>
+      <p>Gridlock Holmes shows non-personalised adverts through Google AdSense. Adverts are chosen from the content of the page, not from your browsing history, and we do not use interest-based advertising, profiling or remarketing. Advertising cookies are only set if you consent. See our <a href="privacy">Privacy Policy</a> and <a href="cookies">Cookie Policy</a> for details.</p>
       <p>The Site may contain links to external websites. We do not control and are not responsible for the content, availability, security or privacy practices of external websites that we do not operate. Your use of third-party websites and services may be subject to their own terms and privacy policies.</p>
 
       <h2>8. Availability and Modifications</h2>
@@ -166,9 +170,9 @@
       <p>To the extent permitted by law, you agree to indemnify and hold harmless Gridlock Holmes, its owner and any affiliates against claims, losses, damages, liabilities and expenses (including reasonable legal fees) arising from your use of the Site, your breach of these Terms or your violation of a third party's rights.</p>
 
       <h2>11. Children and Young People</h2>
-      <p>Gridlock Holmes provides educational tools and learning resources that may be used by students, educators and learners of different ages. Younger users should use the Site with appropriate supervision from a parent, guardian or educator.</p>
-      <p>The Site may use browser storage to save optional student identifiers, login credentials (including passwords) and lesson progress locally. Parents, guardians and educators should ensure that students do not enter unnecessary personal information, real passwords from other accounts, confidential information or sensitive personal data into optional student profiles or website tools.</p>
-      <p>Where analytics or advertising services are used on the Site, they must be configured in accordance with applicable privacy laws and any additional requirements relating to children and child-directed content.</p>
+      <p>Gridlock Holmes is for students of all ages, including children. There is no minimum age. Younger learners should use the Site with support from a parent, guardian or teacher where appropriate.</p>
+      <p>The optional student profile saves a username, an optional password and lesson progress only in the student's own browser; this information is never sent to our servers. Students should use a nickname rather than their real name and should never reuse a password from another site. Parents, guardians and teachers should make sure students do not enter confidential or sensitive personal information into student profiles or website tools.</p>
+      <p>Because children use the Site, we only show non-personalised advertising, with no profiling, interest-based advertising or remarketing. Analytics and advertising cookies are only set with consent.</p>
       <p>Parents, guardians and educators with concerns about information entered into the Site can contact us at <a href="mailto:jon.ellisdon@gridlock-holmes.com"><strong>jon.ellisdon@gridlock-holmes.com</strong></a>.</p>
 
       <h2>12. Governing Law and Jurisdiction</h2>
@@ -193,7 +197,7 @@
   <div class="footer-inner">
     <div class="footer-logo">&copy; 2026 <strong>Gridlock Holmes</strong>. Built in the UK. Free CSS Grid tools and learning.</div>
     <div class="footer-links">
-      <a href="privacy">Privacy Policy</a><a href="terms">Terms</a><a href="cookies">Cookie Policy</a>
+      <a href="privacy">Privacy Policy</a><a href="terms">Terms</a><a href="cookies">Cookie Policy</a><a href="#" class="cky-banner-element" onclick="return false;">Cookie Preferences</a>
       <a href="contact">Contact</a><a href="blog">Blog</a>
       <a href="css-grid-cheat-sheet">CSS Grid Cheat Sheet</a>
       <a href="glossary">Glossary</a>
