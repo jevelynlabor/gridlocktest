@@ -9,7 +9,7 @@
     "read_time": "4 min read",
     "words": "400",
     "excerpt": "A look at everything new: Grid Detective standalone page, 4 coding paths, gradient tool updates and free educator resources.",
-    "image": "assets/images/whatsnew.png",
+    "image": "assets/images/blog/whatsnew.png",
     "image_alt": "What is new in Gridlock Holmes - 2026 featured image"
   },
   {
@@ -22,7 +22,7 @@
     "read_time": "6 min read",
     "words": "600",
     "excerpt": "A step by step guide to building a common webpage layout with CSS Grid, with examples in CSS and Tailwind.",
-    "image": "assets/images/whatsnew.png",
+    "image": "assets/images/blog/holy-grail-layout.png",
     "image_alt": "How to build a Holy Grail layout with CSS Grid featured image"
   },
   {
@@ -35,7 +35,7 @@
     "read_time": "7 min read",
     "words": "700",
     "excerpt": "Learn what causes common CSS Grid problems and how Grid Detective can help you find and fix them.",
-    "image": "assets/images/whatsnew.png",
+    "image": "assets/images/blog/5-most-common-css-grid-mistakes.png",
     "image_alt": "The 5 most common CSS Grid mistakes and how to fix them featured image"
   },
   {
@@ -48,7 +48,7 @@
     "read_time": "5 min read",
     "words": "500",
     "excerpt": "A practical lesson plan for teaching CSS Grid visually. Includes a warm up, practical build challenge and Grid Detective exercise.",
-    "image": "assets/images/whatsnew.png",
+    "image": "assets/images/blog/how-to-use-gridlock-holmes-in-a-60-minute-css-lesson.png",
     "image_alt": "How to use Gridlock Holmes in a 60-minute CSS lesson featured image"
   },
   {
@@ -61,7 +61,7 @@
     "read_time": "9 min read",
     "words": "2000",
     "excerpt": "A student can copy <code>display: grid</code> without understanding Grid at all. These five exercises reveal what they actually understand and where they are getting stuck.",
-    "image": "assets/images/whatsnew.png",
+    "image": "assets/images/blog/css-grid-exercises.png",
     "image_alt": "5 CSS Grid exercises that show what your students actually understand featured image"
   },
   {
@@ -74,7 +74,7 @@
     "read_time": "9 min read",
     "words": "1800",
     "excerpt": "Copying minmax(220px, 1fr) works until your layout needs something slightly different. Learn what those two values actually control and the three patterns worth remembering.",
-    "image": "assets/images/whatsnew.png",
+    "image": "assets/images/blog/minmax-stops-your-css-grid.png",
     "image_alt": "How CSS minmax stops your Grid from falling apart featured image"
   },
   {
@@ -87,7 +87,7 @@
     "read_time": "11 min read",
     "words": "2100",
     "excerpt": "If your CSS gradient looks harsh, muddy or somehow slightly wrong, the problem is usually not the syntax. A few small choices can completely change the result.",
-    "image": "assets/images/whatsnew.png",
+    "image": "assets/images/blog/make-a-css-gradient.png",
     "image_alt": "How to make CSS gradients that actually look good featured image"
   },
   {
@@ -100,7 +100,7 @@
     "read_time": "10 min read",
     "words": "1950",
     "excerpt": "Your CSS Grid looks great until you make the browser narrower. Here are six things worth checking before you rewrite the whole layout.",
-    "image": "assets/images/whatsnew.png",
+    "image": "assets/images/blog/css-grid-breaks-on-smaller-screens.png",
     "image_alt": "Why your CSS Grid breaks on smaller screens featured image"
   },
   {
@@ -113,7 +113,7 @@
     "read_time": "9 min read",
     "words": "1900",
     "excerpt": "If your CSS Grid is wider than its container, don't start hiding the overflow. Find the element or sizing rule that's actually pushing the layout out.",
-    "image": "assets/images/whatsnew.png",
+    "image": "assets/images/blog/css-grid-is-overflowing.png",
     "image_alt": "Why your CSS Grid is overflowing featured image"
   }
 ]

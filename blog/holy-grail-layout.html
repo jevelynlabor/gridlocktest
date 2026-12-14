@@ -43,6 +43,32 @@
 <meta name="twitter:image" content="https://gridlock-holmes.com/assets/images/blog/holy-grail-layout.png">
 
 <link rel="stylesheet" href="../assets/css/style.css">
+<!-- BUILD:ARTICLE_SCHEMA -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to build a Holy Grail layout with CSS Grid",
+  "description": "A step by step guide to building the classic Holy Grail layout (header, footer, nav, content and sidebar) with CSS Grid, including a Tailwind version.",
+  "image": "https://gridlock-holmes.com/assets/images/blog/holy-grail-layout.png",
+  "datePublished": "2026-09-10",
+  "author": {
+    "@type": "Person",
+    "name": "Jon Ellisdon",
+    "url": "https://gridlock-holmes.com/about#jon-ellisdon"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Gridlock Holmes",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://gridlock-holmes.com/assets/images/gholmes.png"
+    }
+  },
+  "mainEntityOfPage": "https://gridlock-holmes.com/blog/holy-grail-layout"
+}
+</script>
+<!-- /BUILD:ARTICLE_SCHEMA -->
 </head>
 <body>
 
@@ -73,9 +99,11 @@
     <div class="hero-tag" style="color:var(--purple);">Tutorial</div>
     <h1>How to build a Holy Grail layout with CSS Grid</h1>
     <div class="author-row">
-      <span>Gridlock Holmes team</span>
-      <span>10 September 2026</span>
+      <!-- BUILD:BYLINE -->
+      <span>By <a href="../about#jon-ellisdon" rel="author">Jon Ellisdon</a></span>
+      <span><time datetime="2026-09-10">10 September 2026</time></span>
       <span>6 min read</span>
+      <!-- /BUILD:BYLINE -->
     </div>
   </div>
 </section>
@@ -171,6 +199,34 @@
         <a href="../" class="btn btn-primary">Try it in the generator</a>
         <a href="../grid-detective" class="btn btn-secondary">Debug with Grid Detective</a>
       </div>
+      <!-- BUILD:AUTHOR_BOX -->
+      <aside class="author-box" aria-label="About the author">
+        <img src="../assets/images/Jon-Ellisdon.jpg" class="author-box-img" alt="Jon Ellisdon" width="72" height="72" loading="lazy">
+        <div class="author-box-body">
+          <div class="author-box-label">Written by</div>
+          <div class="author-box-name"><a href="../about#jon-ellisdon">Jon Ellisdon</a></div>
+          <p>Jon is the creator of Gridlock Holmes. He has a background in quality assurance, project management and transformation, and is ISTQB Certified and PRINCE2 Foundation certified. He built Gridlock Holmes to break technical concepts down into clear, practical steps.</p>
+          <div class="author-box-links">
+            <a href="../about#jon-ellisdon">More about Jon</a>
+            <a href="https://uk.linkedin.com/in/jon-ellisdon-80b90644" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+      </aside>
+      <!-- /BUILD:AUTHOR_BOX -->
+
+      <!-- BUILD:POST_NAV -->
+      <div class="post-nav">
+        <a href="whats-new-2026" class="post-nav-link prev">
+          <span class="post-nav-label">&larr; Previous post</span>
+          <span class="post-nav-title">What is new in Gridlock Holmes - 2026</span>
+        </a>
+        <a href="css-grid-mistakes" class="post-nav-link next">
+          <span class="post-nav-label">Next post &rarr;</span>
+          <span class="post-nav-title">The 5 most common CSS Grid mistakes and how to fix them</span>
+        </a>
+      </div>
+      <!-- /BUILD:POST_NAV -->
+
     </article>
   </div>
 

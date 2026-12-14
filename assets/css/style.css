@@ -1115,3 +1115,16 @@ footer { border-top:1px solid var(--border); padding:32px 24px; background:var(-
   .level-item-head { flex-wrap:wrap; }
   .level-item-status { margin-left:56px; }
 }
+
+/* Author byline link + author box at the end of every blog post */
+.author-row a { color:var(--white); text-decoration:underline; text-underline-offset:3px; }
+#jon-ellisdon { scroll-margin-top:80px; }
+.author-box { display:flex; gap:18px; align-items:flex-start; margin-top:36px; padding:22px; background:var(--card); border:1px solid var(--border); border-radius:14px; }
+.author-box-img { width:72px; height:72px; border-radius:50%; object-fit:cover; flex-shrink:0; }
+.author-box-label { font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); }
+.author-box-name { font-size:1.05rem; font-weight:700; margin:2px 0 8px; }
+.author-box-name a { color:var(--white); text-decoration:none; }
+.post-content .author-box p { font-size:0.9rem; color:var(--muted); margin:0 0 12px; }
+.author-box-links { display:flex; gap:18px; flex-wrap:wrap; font-size:0.85rem; font-weight:600; }
+.author-box-links a { color:var(--teal); }
+@media(max-width:600px){ .author-box { flex-direction:column; } }

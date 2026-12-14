@@ -23,6 +23,7 @@ That's it - category counts, the archive list, the hub's post grid, and every
 post's "previous/next" links are recalculated automatically.
 """
 
+import html
 import json
 import os
 import re
@@ -42,6 +43,22 @@ CATEGORIES = [
     {"slug": "gradient-tool",     "label": "Gradient Tool",     "color": "var(--pink)"},
 ]
 CATEGORY_BY_SLUG = {c["slug"]: c for c in CATEGORIES}
+
+# Blog author. Used for the post byline, the author box at the end of every
+# post, the post cards on the blog pages and the Article structured data.
+# Bio uses only facts that are on the About page - do not add credentials here
+# that are not also shown there.
+SITE_URL = "https://gridlock-holmes.com"
+AUTHOR = {
+    "name": "Jon Ellisdon",
+    "about_url": f"{SITE_URL}/about#jon-ellisdon",
+    "linkedin": "https://uk.linkedin.com/in/jon-ellisdon-80b90644",
+    "photo": "assets/images/Jon-Ellisdon.jpg",
+    "bio": ("Jon is the creator of Gridlock Holmes. He has a background in quality "
+            "assurance, project management and transformation, and is ISTQB Certified "
+            "and PRINCE2 Foundation certified. He built Gridlock Holmes to break "
+            "technical concepts down into clear, practical steps."),
+}
 
 MONTHS = ["January","February","March","April","May","June","July",
           "August","September","October","November","December"]
@@ -127,7 +144,7 @@ def render_post_card(p, image_href, post_href):
         <h3>{p['title']}</h3>
         <p style="font-size:0.85rem;color:var(--muted);margin:8px 0 14px;">{p['excerpt']}</p>
         <div style="display:flex;gap:16px;align-items:center;">
-          <span class="post-meta">{p['date_display']} &bull; {p['words']} words</span>
+          <span class="post-meta">By {AUTHOR['name']} &bull; {p['date_display']}</span>
           <a href="{post_href}" style="font-size:0.85rem;font-weight:600;color:var(--teal);">Read post &rarr;</a>
         </div>
       </div>
@@ -147,7 +164,20 @@ def replace_between(content, marker, new_inner, fpath):
         r'(<!-- BUILD:' + re.escape(marker) + r' -->\n)(.*?)(\s*<!-- /BUILD:' + re.escape(marker) + r' -->)',
         re.DOTALL
     )
-    new_content, n = pattern.subn(lambda m: m.group(1) + new_inner + m.group(3), content, count=1)
+    # Trailing newlines are dropped because group(3) already starts with the
+    # whitespace before the closing marker; keeping them added a blank line
+    # on every run.
+    # A block that started out empty has no newline before its closing
+    # marker, so add one to keep the marker on its own line.
+    new_inner = new_inner.rstrip("\n")
+
+    def _sub(m):
+        closing = m.group(3)
+        if new_inner and not closing.startswith(("\n", "\r\n")):
+            closing = "\n" + closing
+        return m.group(1) + new_inner + closing
+
+    new_content, n = pattern.subn(_sub, content, count=1)
     if n != 1:
         print(f"  WARNING: marker '{marker}' not found (or found more than once) in {fpath} - skipped.")
         return content, False
@@ -181,14 +211,14 @@ def build_hub(posts):
     hero = f'''  <div class="hero-featured-wrap">
     <a href="blog/{newest['slug']}" class="hero-featured" style="text-decoration:none;">
       <div class="hero-featured-img">
-        <img src="assets/images/{os.path.basename(newest['image'])}" alt="{newest['image_alt']}" loading="lazy">
+        <img src="{newest['image']}" alt="{newest['image_alt']}" loading="lazy">
       </div>
       <div class="hero-featured-body">
         <div class="hero-featured-label" style="color:{CATEGORY_BY_SLUG[newest['category_slug']]['color']};">Latest &bull; {newest['badge']}</div>
         <h2>{newest['title']}</h2>
         <p>{newest['excerpt']}</p>
         <div class="hero-featured-meta">
-          <span class="post-meta">{newest['date_display']} &bull; {newest['words']} words</span>
+          <span class="post-meta">By {AUTHOR['name']} &bull; {newest['date_display']}</span>
           <span style="font-size:0.85rem;font-weight:600;color:var(--teal);">Read post &rarr;</span>
         </div>
       </div>
@@ -200,7 +230,7 @@ def build_hub(posts):
     cards = "\n\n".join(
         render_post_card(
             p,
-            image_href=f"assets/images/{os.path.basename(p['image'])}",
+            image_href=f"{p['image']}",
             post_href=f"blog/{p['slug']}",
         )
         for p in rest
@@ -236,7 +266,7 @@ def build_archive(posts):
             blocks.append(f'''
       <div class="archive-row">
         <a href="{p['slug']}" class="archive-thumb">
-          <img src="../assets/images/{os.path.basename(p['image'])}" alt="{p['image_alt']}" loading="lazy">
+          <img src="../{p['image']}" alt="{p['image_alt']}" loading="lazy">
         </a>
         <div class="archive-row-body">
           <div class="archive-row-cat" style="color:{color};">{p['badge']}</div>
@@ -273,7 +303,7 @@ def build_category_pages(posts):
             body = "\n\n".join(
                 render_post_card(
                     p,
-                    image_href=f"../../assets/images/{os.path.basename(p['image'])}",
+                    image_href=f"../../{p['image']}",
                     post_href=f"../{p['slug']}",
                 )
                 for p in matching
@@ -292,6 +322,64 @@ def build_category_pages(posts):
 # ---------------------------------------------------------------------------
 # blog/<slug>.html - prev/next nav + sidebar counts only
 # ---------------------------------------------------------------------------
+
+def render_byline(p):
+    return f'''      <span>By <a href="../about#jon-ellisdon" rel="author">{AUTHOR['name']}</a></span>
+      <span><time datetime="{p['date']}">{p['date_display']}</time></span>
+      <span>{p['read_time']}</span>
+'''
+
+
+def render_author_box():
+    """The author box shown at the end of every post. One definition, every post."""
+    return f'''      <aside class="author-box" aria-label="About the author">
+        <img src="../{AUTHOR['photo']}" class="author-box-img" alt="{AUTHOR['name']}" width="72" height="72" loading="lazy">
+        <div class="author-box-body">
+          <div class="author-box-label">Written by</div>
+          <div class="author-box-name"><a href="../about#jon-ellisdon">{AUTHOR['name']}</a></div>
+          <p>{AUTHOR['bio']}</p>
+          <div class="author-box-links">
+            <a href="../about#jon-ellisdon">More about Jon</a>
+            <a href="{AUTHOR['linkedin']}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+      </aside>
+'''
+
+
+def _meta(content, pattern):
+    m = re.search(pattern, content)
+    return html.unescape(m.group(1)) if m else None
+
+
+def render_article_schema(p, content):
+    """Article JSON-LD. Description and image come from the post's own meta tags."""
+    data = {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": p["title"],
+        "description": _meta(content, r'<meta name="description" content="([^"]*)"') or p["excerpt"],
+        "image": _meta(content, r'<meta property="og:image" content="([^"]*)"') or f"{SITE_URL}/assets/images/gholmes.png",
+        "datePublished": p["date"],
+        "author": {
+            "@type": "Person",
+            "name": AUTHOR["name"],
+            "url": AUTHOR["about_url"],
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "Gridlock Holmes",
+            "logo": {
+                "@type": "ImageObject",
+                "url": f"{SITE_URL}/assets/images/gholmes.png",
+            },
+        },
+        "mainEntityOfPage": f"{SITE_URL}/blog/{p['slug']}",
+    }
+    return ('<script type="application/ld+json">\n'
+            + json.dumps(data, indent=2, ensure_ascii=False)
+            + '\n</script>\n')
+
 
 def build_post_pages(posts):
     for i, p in enumerate(posts):
@@ -330,8 +418,12 @@ def build_post_pages(posts):
 '''
         content, ok = replace_between(content, "POST_NAV", nav, fpath); changed.append(ok)
 
-        sidebar = render_sidebar_categories(posts, lambda slug: f"category/{slug}.html")
+        sidebar = render_sidebar_categories(posts, lambda slug: f"category/{slug}")
         content, ok = replace_between(content, "SIDEBAR_CATEGORIES", sidebar, fpath); changed.append(ok)
+
+        content, ok = replace_between(content, "BYLINE", render_byline(p), fpath); changed.append(ok)
+        content, ok = replace_between(content, "AUTHOR_BOX", render_author_box(), fpath); changed.append(ok)
+        content, ok = replace_between(content, "ARTICLE_SCHEMA", render_article_schema(p, content), fpath); changed.append(ok)
 
         write_if_changed(fpath, content, changed)
 
