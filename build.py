@@ -12,6 +12,11 @@ This script reads posts.json (the list of every blog post) and updates:
   - <path>/level-*/lesson*.html        (breadcrumb JSON-LD, see LESSON_FOLDERS)
   - tool pages in TOOL_PAGES          (SoftwareApplication JSON-LD)
 
+It also checks every page's links: any link whose text mentions "generator"
+and points at the homepage or old /generator goes to GENERATOR_URL, the logo
+goes to HOME_URL, and Cookie Preferences gets a real fallback. Any link left
+pointing at "#" or "" is printed as a WARNING.
+
 Structured data goes in a BUILD:SCHEMA block (BUILD:ARTICLE_SCHEMA on posts)
 just before </head>. If a page doesn't have the block yet, it is added.
 
@@ -107,6 +112,22 @@ LESSON_FOLDERS = ["css", "tailwind", "scss", "jscript"]
 TOOL_PAGES = [
     {"file": "grid-detective.html", "name": "Gridlock Holmes Grid Detective"},
 ]
+
+# Site-wide links. The site has no shared header, so every build checks every
+# page and puts these links back on the right target if one has drifted.
+# Change a URL here, run the build, and every page follows.
+GENERATOR_URL = "/css-grid-generator"   # any link whose text mentions "generator"
+HOME_URL = "/"                          # the site logo
+LOGO_LABEL = "Gridlock Holmes home"     # accessible name for the logo link
+COOKIE_PREFS_FALLBACK = "/cookies"      # "Cookie Preferences" link if CookieYes doesn't load
+
+# Google AdSense loader. Every page gets exactly one copy, straight after the
+# CookieYes block (which itself comes after consent.js). Any other copy on the
+# page is removed. The publisher ID must match ads.txt.
+ADSENSE_CLIENT = "ca-pub-5252260984864192"
+ADSENSE_TAG = (f'<script async src="https://pagead2.googlesyndication.com/pagead/js/'
+               f'adsbygoogle.js?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>')
+ADSENSE_AFTER = "<!-- End cookieyes banner -->"
 
 
 # ---------------------------------------------------------------------------
@@ -608,12 +629,98 @@ def build_site_schema():
 
 
 # ---------------------------------------------------------------------------
+# Site-wide links (generator, logo, cookie preferences) on every page
+# ---------------------------------------------------------------------------
+
+A_TAG = re.compile(r"<a\b([^>]*)>(.*?)</a>", re.S)
+HREF_ATTR = re.compile(r"""\bhref=(["'])(.*?)\1""")
+CLASS_ATTR = re.compile(r"""\bclass=(["'])(.*?)\1""")
+
+
+def site_html_files():
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = [d for d in dirnames if not d.startswith(".") and d not in ("node_modules", "netlify")]
+        for name in sorted(filenames):
+            if name.endswith(".html") and not name.startswith("google"):
+                yield os.path.join(dirpath, name)
+
+
+def _points_home_or_old_generator(href):
+    """True for '/', './', '../', '../../', 'index.html', 'generator', '../../generator' ..."""
+    path = re.sub(r"^(\./|\.\./)+", "", href).lstrip("/")
+    return path in ("", "index", "index.html", "generator", "generator.html")
+
+
+def _fix_link(m):
+    attrs, inner = m.group(1), m.group(2)
+    href_m = HREF_ATTR.search(attrs)
+    if not href_m:
+        return m.group(0)
+    href = href_m.group(2)
+    classes = (CLASS_ATTR.search(attrs) or [None, None, ""])[2].split()
+    text = " ".join(re.sub(r"<[^>]+>", "", inner).split()).lower()
+
+    new_href, new_attrs = href, attrs
+    if "logo" in classes:
+        new_href = HOME_URL
+        if "aria-label=" not in attrs:
+            new_attrs += f' aria-label="{LOGO_LABEL}"'
+    elif "cky-banner-element" in classes:
+        if href in ("", "#"):
+            new_href = COOKIE_PREFS_FALLBACK
+    elif "generator" in text and "gradient" not in text and _points_home_or_old_generator(href):
+        new_href = GENERATOR_URL
+
+    if new_href == href and new_attrs == attrs:
+        return m.group(0)
+    q = href_m.group(1)
+    new_attrs = new_attrs.replace(href_m.group(0), f"href={q}{new_href}{q}", 1)
+    return f"<a{new_attrs}>{inner}</a>"
+
+
+ADSENSE_ANY = re.compile(
+    r'[ \t]*(?:<!-- Google AdSense[^>]*-->\s*)?'
+    r'<script\b[^>]*\bsrc="https://pagead2\.googlesyndication\.com/pagead/js/adsbygoogle\.js[^"]*"[^>]*>\s*</script>'
+    r'[ \t]*\n?')
+
+
+def place_adsense(content, fpath):
+    """Remove every adsbygoogle.js loader, then add one right after CookieYes."""
+    rel = os.path.relpath(fpath, ROOT)
+    for m in re.finditer(r"adsbygoogle\.js\?client=([\w-]+)", content):
+        if m.group(1) != ADSENSE_CLIENT:
+            print(f"  WARNING: {rel} uses AdSense client {m.group(1)} - replaced with {ADSENSE_CLIENT}.")
+    if content.count(ADSENSE_AFTER) != 1:
+        print(f"  WARNING: {rel} has no single CookieYes block - AdSense not placed.")
+        return content
+    content = ADSENSE_ANY.sub("", content)
+    block = f"{ADSENSE_AFTER}\n<!-- Google AdSense: one copy per page, after consent.js and CookieYes -->\n{ADSENSE_TAG}"
+    return content.replace(ADSENSE_AFTER, block, 1)
+
+
+def build_site_links():
+    for fpath in site_html_files():
+        content = read_file(fpath)
+        new = A_TAG.sub(_fix_link, content)
+        new = place_adsense(new, fpath)
+        if new != content:
+            write_if_changed(fpath, new, [True])
+        for m in A_TAG.finditer(new):
+            href_m = HREF_ATTR.search(m.group(1))
+            if href_m and href_m.group(2) in ("", "#"):
+                print(f"  WARNING: empty or '#' link in {os.path.relpath(fpath, ROOT)}: {m.group(0)[:90]}")
+
+
+# ---------------------------------------------------------------------------
 
 def main():
     print("Gridlock Holmes blog builder\n" + "-" * 30)
     posts = load_posts()
     print(f"Loaded {len(posts)} posts from posts.json\n")
     check_post_files_exist(posts)
+
+    print("Checking site-wide links and AdSense loader ...")
+    build_site_links()
 
     print("Updating blog.html ...")
     build_hub(posts)

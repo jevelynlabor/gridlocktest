@@ -6,6 +6,8 @@
 <!-- Start cookieyes banner -->
 <script id="cookieyes" type="text/javascript" src="https://cdn-cookieyes.com/client_data/35c6fcf64978007000e27f90e2d70d62/script.js"></script>
 <!-- End cookieyes banner -->
+<!-- Google AdSense: one copy per page, after consent.js and CookieYes -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5252260984864192" crossorigin="anonymous"></script>
 
 <!-- Google tag (gtag.js) -->
 <script type="text/plain" data-cookieyes="cookieyes-analytics" async src="https://www.googletagmanager.com/gtag/js?id=G-0JBHNDYVT2"></script>
@@ -22,6 +24,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lesson 3: Understanding FR Units & Repeat | Gridlock Holmes</title>
 <meta name="robots" content="index, follow">
+<meta name="description" content="Understand CSS Grid fr units and the repeat() function. Mix fractions with fixed widths to build sidebar layouts, card grids and simple dashboards.">
+<meta property="og:description" content="Understand CSS Grid fr units and the repeat() function. Mix fractions with fixed widths to build sidebar layouts, card grids and simple dashboards.">
 <link rel="canonical" href="https://gridlock-holmes.com/css/level-1/lesson3">
 
 <!-- Favicon -->
@@ -100,8 +104,6 @@
     }
   })();
 </script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5252260984864192"
-     crossorigin="anonymous"></script>
 <!-- BUILD:SCHEMA -->
 <script type="application/ld+json">
 {
@@ -140,12 +142,12 @@
 
 <nav>
   <div class="nav-inner">
-    <a href="../../" class="logo">
+    <a href="/" class="logo" aria-label="Gridlock Holmes home">
       <img src="../../assets/images/gholmes.png" class="logo-gridlock" alt="Gridlock Holmes">
     </a>
     <ul class="nav-links" id="navLinks">
       <li><a href="../../">Home</a></li>
-      <li><a href="../../generator">Generator</a></li>
+      <li><a href="/css-grid-generator">Generator</a></li>
       <li><a href="../../learn" class="active">Learn</a></li>
       <li><a href="../../gradient">Gradients</a></li>
       <li><a href="../../grid-detective">Grid Detective</a></li>
@@ -375,7 +377,7 @@ gap: 20px;</code></pre>
       column is wider, use <code>repeat(5, 1fr)</code> to create 5 equal columns, then try <code>200px 1fr 300px</code>
       and notice how the center is flexible.
     </p>
-    <a href="../../" target="_blank" class="btn btn-primary">Open Generator</a>
+    <a href="/css-grid-generator" target="_blank" class="btn btn-primary">Open Generator</a>
   </div>
 
   <div class="lesson-ad">
@@ -444,7 +446,7 @@ gap: 20px;</code></pre>
   <div class="footer-inner">
     <div class="footer-logo">&copy; 2026 <strong>Gridlock Holmes</strong>. Built in the UK. Free CSS Grid tools and learning.</div>
     <div class="footer-links">
-      <a href="../../privacy">Privacy Policy</a><a href="../../terms">Terms</a><a href="../../cookies">Cookie Policy</a><a href="#" class="cky-banner-element" onclick="return false;">Cookie Preferences</a>
+      <a href="../../privacy">Privacy Policy</a><a href="../../terms">Terms</a><a href="../../cookies">Cookie Policy</a><a href="/cookies" class="cky-banner-element" onclick="return false;">Cookie Preferences</a>
       <a href="../../contact">Contact</a><a href="../../blog">Blog</a>
       <a href="../../css-grid-cheat-sheet">CSS Grid Cheat Sheet</a>
       <a href="../../glossary">Glossary</a>
