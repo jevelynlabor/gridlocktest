@@ -25,7 +25,16 @@
 <title>Lesson 1: What is Grid in JavaScript? | Gridlock Holmes</title>
 <meta name="robots" content="index, follow">
 <meta name="description" content="Learn to create CSS Grid layouts with JavaScript. Set display to 'grid', define columns with gridTemplateColumns and convert CSS names to camelCase.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Gridlock Holmes">
+<meta property="og:title" content="Lesson 1: What is Grid in JavaScript? | Gridlock Holmes">
 <meta property="og:description" content="Learn to create CSS Grid layouts with JavaScript. Set display to 'grid', define columns with gridTemplateColumns and convert CSS names to camelCase.">
+<meta property="og:url" content="https://gridlock-holmes.com/jscript/level-1/lesson1">
+<meta property="og:image" content="https://gridlock-holmes.com/assets/images/gholmes.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lesson 1: What is Grid in JavaScript? | Gridlock Holmes">
+<meta name="twitter:description" content="Learn to create CSS Grid layouts with JavaScript. Set display to 'grid', define columns with gridTemplateColumns and convert CSS names to camelCase.">
+<meta name="twitter:image" content="https://gridlock-holmes.com/assets/images/gholmes.png">
 <link rel="canonical" href="https://gridlock-holmes.com/jscript/level-1/lesson1">
 
 <!-- Favicon -->
@@ -265,6 +274,7 @@ container.style.gap = 20px;      // Error!</code></pre>
 </footer>
 
 <script src="../../assets/js/app.js"></script>
+<script src="../../assets/js/progress.js"></script>
 <script>
   const answers = { q1: 'a', q2: 'c', q3: 'a' };
   const currentStudent = JSON.parse(localStorage.getItem('gridlock-current-student') || 'null');
@@ -274,7 +284,7 @@ container.style.gap = 20px;      // Error!</code></pre>
   }
 
   function updateProgressBar() {
-    const level1 = JSON.parse(localStorage.getItem(getStorageKey('gridlock-js-level-1')) || '{"completed": 0}');
+    const level1 = GHProgress.readLevel('jscript', 1);
     const progress = Math.round((level1.completed / 3) * 100);
     document.getElementById('progress-bar').style.width = progress + '%';
     document.getElementById('overall-progress').textContent = progress;
@@ -310,11 +320,7 @@ container.style.gap = 20px;      // Error!</code></pre>
         </div>
       `;
 
-      const level1 = JSON.parse(localStorage.getItem(getStorageKey('gridlock-js-level-1')) || '{"completed": 0, "unlocked": true}');
-      if (level1.completed < 1) {
-        level1.completed = 1;
-        localStorage.setItem(getStorageKey('gridlock-js-level-1'), JSON.stringify(level1));
-      }
+      GHProgress.markPassed('jscript', 1);
 
       const nextBtn = document.getElementById('next-lesson-btn');
       nextBtn.disabled = false;
@@ -339,8 +345,7 @@ container.style.gap = 20px;      // Error!</code></pre>
   window.addEventListener('DOMContentLoaded', function () {
     updateProgressBar();
 
-    const level1 = JSON.parse(localStorage.getItem(getStorageKey('gridlock-js-level-1')) || '{"completed": 0}');
-    if (level1.completed >= 1) {
+    if (GHProgress.hasPassed('jscript', 1)) {
       const nextBtn = document.getElementById('next-lesson-btn');
       nextBtn.disabled = false;
       nextBtn.classList.add('enabled');

@@ -175,3 +175,8 @@ a.lesson-row:hover { background:rgba(79,70,229,0.08); }
   .lesson-article, .lesson-cta, .lesson-quiz { padding:24px; }
   .lesson-main { padding:100px 20px 60px; }
 }
+
+/* Lessons still to pass, shown when a level or path isn't complete yet */
+.quiz-result-box .outstanding-lessons { list-style:none; display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 0; padding:0; }
+.quiz-result-box .outstanding-lessons a { display:inline-block; padding:4px 12px; border-radius:999px; border:1px solid var(--lesson-accent, var(--teal)); color:var(--lesson-accent, var(--teal)); font-size:0.85rem; font-weight:600; text-decoration:none; }
+.quiz-result-box .outstanding-lessons a:hover { background:var(--lesson-accent-soft, rgba(79,70,229,0.08)); }

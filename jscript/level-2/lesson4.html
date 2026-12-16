@@ -23,9 +23,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lesson 4: Dynamic Grids | Gridlock Holmes</title>
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
 <meta name="description" content="Build dynamic grids in JavaScript that change with data, state and user choices. Adapt column counts, update after filtering and save layout preferences.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Gridlock Holmes">
+<meta property="og:title" content="Lesson 4: Dynamic Grids | Gridlock Holmes">
 <meta property="og:description" content="Build dynamic grids in JavaScript that change with data, state and user choices. Adapt column counts, update after filtering and save layout preferences.">
+<meta property="og:url" content="https://gridlock-holmes.com/jscript/level-2/lesson4">
+<meta property="og:image" content="https://gridlock-holmes.com/assets/images/gholmes.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lesson 4: Dynamic Grids | Gridlock Holmes">
+<meta name="twitter:description" content="Build dynamic grids in JavaScript that change with data, state and user choices. Adapt column counts, update after filtering and save layout preferences.">
+<meta name="twitter:image" content="https://gridlock-holmes.com/assets/images/gholmes.png">
 <link rel="canonical" href="https://gridlock-holmes.com/jscript/level-2/lesson4">
 
 <!-- Favicon -->
@@ -42,68 +51,6 @@
     --lesson-accent-soft: rgba(245,158,11,0.08);
   }
 </style>
-
-<script>
-  // Lesson completion guard - prevents skipping ahead
-  (function () {
-    function getStorageKey(key) {
-      const currentStudent = JSON.parse(localStorage.getItem('gridlock-current-student') || 'null');
-      if (currentStudent && currentStudent.username) {
-        return currentStudent.username + '-' + key;
-      }
-      return key;
-    }
-
-    const urlPath = window.location.pathname;
-    const lessonMatch = urlPath.match(/lesson(\d+)/);
-    const levelMatch = urlPath.match(/level-(\d+)/);
-
-    if (!lessonMatch || !levelMatch) return;
-
-    const currentLesson = parseInt(lessonMatch[1]);
-
-    let requiredLevel, requiredCompleted;
-
-    if (currentLesson <= 3) {
-      if (currentLesson === 1) return;
-      requiredLevel = 1;
-      requiredCompleted = currentLesson - 1;
-    } else if (currentLesson <= 6) {
-      if (currentLesson === 4) {
-        requiredLevel = 1;
-        requiredCompleted = 3;
-      } else {
-        requiredLevel = 2;
-        requiredCompleted = currentLesson - 4;
-      }
-    } else {
-      if (currentLesson === 7) {
-        requiredLevel = 2;
-        requiredCompleted = 3;
-      } else {
-        requiredLevel = 3;
-        requiredCompleted = currentLesson - 7;
-      }
-    }
-
-    const levelKey = getStorageKey('gridlock-js-level-' + requiredLevel);
-    const progress = JSON.parse(localStorage.getItem(levelKey) || '{"completed": 0}');
-
-    if (progress.completed < requiredCompleted) {
-      let redirectLesson;
-      if (requiredLevel === 1) {
-        redirectLesson = progress.completed + 1;
-      } else if (requiredLevel === 2) {
-        redirectLesson = progress.completed + 4;
-      } else {
-        redirectLesson = progress.completed + 7;
-      }
-
-      alert('Please complete Lesson ' + redirectLesson + ' first.\n\nLessons must be completed in order.');
-      window.location.href = '../../jscript/level-' + Math.ceil(redirectLesson / 3) + '/lesson' + redirectLesson;
-    }
-  })();
-</script>
 <!-- BUILD:SCHEMA -->
 <script type="application/ld+json">
 {
@@ -466,6 +413,7 @@ container.style.gridTemplateColumns = 'repeat(4, 1fr)';</code></pre>
 </footer>
 
 <script src="../../assets/js/app.js"></script>
+<script src="../../assets/js/progress.js"></script>
 <script>
   const answers = { q1: 'a', q2: 'a', q3: 'b' };
   const currentStudent = JSON.parse(localStorage.getItem('gridlock-current-student') || 'null');
@@ -475,7 +423,7 @@ container.style.gridTemplateColumns = 'repeat(4, 1fr)';</code></pre>
   }
 
   function updateProgressBar() {
-    const level2 = JSON.parse(localStorage.getItem(getStorageKey('gridlock-js-level-2')) || '{"completed": 0}');
+    const level2 = GHProgress.readLevel('jscript', 2);
     const progress = Math.round((level2.completed / 3) * 100);
     document.getElementById('progress-bar').style.width = progress + '%';
     document.getElementById('overall-progress').textContent = progress;
@@ -511,11 +459,7 @@ container.style.gridTemplateColumns = 'repeat(4, 1fr)';</code></pre>
         </div>
       `;
 
-      const level2 = JSON.parse(localStorage.getItem(getStorageKey('gridlock-js-level-2')) || '{"completed": 0, "unlocked": true}');
-      if (level2.completed < 1) {
-        level2.completed = 1;
-        localStorage.setItem(getStorageKey('gridlock-js-level-2'), JSON.stringify(level2));
-      }
+      GHProgress.markPassed('jscript', 4);
 
       const nextBtn = document.getElementById('next-lesson-btn');
       nextBtn.disabled = false;
@@ -540,8 +484,7 @@ container.style.gridTemplateColumns = 'repeat(4, 1fr)';</code></pre>
   window.addEventListener('DOMContentLoaded', function () {
     updateProgressBar();
 
-    const level2 = JSON.parse(localStorage.getItem(getStorageKey('gridlock-js-level-2')) || '{"completed": 0}');
-    if (level2.completed >= 1) {
+    if (GHProgress.hasPassed('jscript', 4)) {
       const nextBtn = document.getElementById('next-lesson-btn');
       nextBtn.disabled = false;
       nextBtn.classList.add('enabled');

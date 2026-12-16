@@ -25,7 +25,16 @@
 <title>Lesson 1: What is SCSS Grid? | Gridlock Holmes</title>
 <meta name="robots" content="index, follow">
 <meta name="description" content="Learn how SCSS makes CSS Grid easier to manage. Store columns and spacing in $ variables, use SCSS comments and see how SCSS compiles to plain CSS.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Gridlock Holmes">
+<meta property="og:title" content="Lesson 1: What is SCSS Grid? | Gridlock Holmes">
 <meta property="og:description" content="Learn how SCSS makes CSS Grid easier to manage. Store columns and spacing in $ variables, use SCSS comments and see how SCSS compiles to plain CSS.">
+<meta property="og:url" content="https://gridlock-holmes.com/scss/level-1/lesson1">
+<meta property="og:image" content="https://gridlock-holmes.com/assets/images/gholmes.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lesson 1: What is SCSS Grid? | Gridlock Holmes">
+<meta name="twitter:description" content="Learn how SCSS makes CSS Grid easier to manage. Store columns and spacing in $ variables, use SCSS comments and see how SCSS compiles to plain CSS.">
+<meta name="twitter:image" content="https://gridlock-holmes.com/assets/images/gholmes.png">
 <link rel="canonical" href="https://gridlock-holmes.com/scss/level-1/lesson1">
 
 <!-- Favicon -->
@@ -359,6 +368,7 @@ $default-gap: 24px;
 </footer>
 
 <script src="../../assets/js/app.js"></script>
+<script src="../../assets/js/progress.js"></script>
 <script>
   const answers = { q1: 'b', q2: 'b', q3: 'a' };
   const currentStudent = JSON.parse(localStorage.getItem('gridlock-current-student') || 'null');
@@ -368,7 +378,7 @@ $default-gap: 24px;
   }
 
   function updateProgressBar() {
-    const level1 = JSON.parse(localStorage.getItem(getStorageKey('gridlock-scss-level-1')) || '{"completed": 0}');
+    const level1 = GHProgress.readLevel('scss', 1);
     const progress = Math.round((level1.completed / 3) * 100);
     document.getElementById('progress-bar').style.width = progress + '%';
     document.getElementById('overall-progress').textContent = progress;
@@ -404,11 +414,7 @@ $default-gap: 24px;
         </div>
       `;
 
-      const level1 = JSON.parse(localStorage.getItem(getStorageKey('gridlock-scss-level-1')) || '{"completed": 0, "unlocked": true}');
-      if (level1.completed < 1) {
-        level1.completed = 1;
-        localStorage.setItem(getStorageKey('gridlock-scss-level-1'), JSON.stringify(level1));
-      }
+      GHProgress.markPassed('scss', 1);
 
       const nextBtn = document.getElementById('next-lesson-btn');
       nextBtn.disabled = false;
@@ -433,8 +439,7 @@ $default-gap: 24px;
   window.addEventListener('DOMContentLoaded', function () {
     updateProgressBar();
 
-    const level1 = JSON.parse(localStorage.getItem(getStorageKey('gridlock-scss-level-1')) || '{"completed": 0}');
-    if (level1.completed >= 1) {
+    if (GHProgress.hasPassed('scss', 1)) {
       const nextBtn = document.getElementById('next-lesson-btn');
       nextBtn.disabled = false;
       nextBtn.classList.add('enabled');

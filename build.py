@@ -672,20 +672,17 @@ def render_path_page_rows(lessons, level):
 
 
 def render_learn_card_lessons(lessons):
-    """Collapsible lesson list for a path card on /learn. Only Level 1 is linked."""
+    """Collapsible lesson list for a path card on /learn. Every lesson is open, so every one is linked."""
     out = ['        <details class="path-lessons">',
            f'          <summary>See all {len(lessons)} lessons</summary>']
     for level in sorted({l["level"] for l in lessons}):
-        label = ("" if level == 1 else
-                 f' <span class="unlock-label">Unlocks after Level {level - 1}</span>')
-        out.append(f'          <div class="path-lessons-level">Level {level}: {LEVEL_NAMES.get(level, "")}{label}</div>')
+        out.append(f'          <div class="path-lessons-level">Level {level}: {LEVEL_NAMES.get(level, "")}</div>')
         out.append(f'          <ol class="path-lessons-list" start="{min(l["num"] for l in lessons if l["level"] == level)}">')
         for l in lessons:
             if l["level"] != level:
                 continue
             title = html.escape(l["title"], quote=False)
-            out.append(f'            <li><a href="{l["href"]}">{title}</a></li>' if level == 1
-                       else f'            <li>{title}</li>')
+            out.append(f'            <li><a href="{l["href"]}">{title}</a></li>')
         out.append("          </ol>")
     out.append("        </details>")
     return "\n".join(out)

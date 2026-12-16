@@ -139,7 +139,7 @@
   <div class="learning-inner">
     <div class="section-label">CSS Path</div>
     <h2 class="section-title mb-8">Three levels, ground up</h2>
-    <p class="section-description mb-8">Each level builds on the last: start with the fundamentals, move on to real layouts, then finish with advanced, responsive techniques. Start with Lesson 1 below. Finish all three lessons in a level to unlock the next one.</p>
+    <p class="section-description mb-8">Each level builds on the last: start with the fundamentals, move on to real layouts, then finish with advanced, responsive techniques. Every lesson is open, so you can start anywhere. Pass all three lessons in a level to complete it, and all nine to complete the path.</p>
 
     <div class="level-list">
 
@@ -164,7 +164,7 @@
       </div>
 
       <!-- Level 2 -->
-      <div id="level-item-2" class="level-item locked accent">
+      <div id="level-item-2" class="level-item accent">
         <div class="level-item-head">
           <div class="level-item-num">2</div>
           <div class="level-item-info">
@@ -172,12 +172,9 @@
             <p>Build common page layouts, spot and fix the most common Grid mistakes, and learn when to use Grid or Flexbox.</p>
             <span class="level-item-meta">3 lessons &bull; Real-world practice</span>
           </div>
-          <div id="level-2-status" class="level-item-status status-locked">Locked</div>
+          <div id="level-2-status" class="level-item-status status-available">Available Now</div>
         </div>
-        <div id="level-2-locked" class="level-locked-note">
-          <strong>Locked:</strong> complete Level 1 to unlock this level.
-        </div>
-        <div id="level-2-unlocked" class="lesson-panel level-lessons hidden">
+        <div class="lesson-panel level-lessons">
           <!-- BUILD:LESSONS_L2 -->
           <a class="lesson-row" href="../css/level-2/lesson4"><div class="lesson-num">4</div><div class="lesson-title">Common Layout Patterns</div><span class="lesson-row-arrow">&rarr;</span></a>
           <a class="lesson-row" href="../css/level-2/lesson5"><div class="lesson-num">5</div><div class="lesson-title">Avoiding Common Mistakes</div><span class="lesson-row-arrow">&rarr;</span></a>
@@ -187,7 +184,7 @@
       </div>
 
       <!-- Level 3 -->
-      <div id="level-item-3" class="level-item locked accent">
+      <div id="level-item-3" class="level-item accent">
         <div class="level-item-head">
           <div class="level-item-num">3</div>
           <div class="level-item-info">
@@ -195,12 +192,9 @@
             <p>Responsive grids, named template areas and auto-placement.</p>
             <span class="level-item-meta">3 lessons &bull; Advanced concepts</span>
           </div>
-          <div id="level-3-status" class="level-item-status status-locked">Locked</div>
+          <div id="level-3-status" class="level-item-status status-available">Available Now</div>
         </div>
-        <div id="level-3-locked" class="level-locked-note">
-          <strong>Locked:</strong> complete Level 2 to unlock this level.
-        </div>
-        <div id="level-3-unlocked" class="lesson-panel level-lessons hidden">
+        <div class="lesson-panel level-lessons">
           <!-- BUILD:LESSONS_L3 -->
           <a class="lesson-row" href="../css/level-3/lesson7"><div class="lesson-num">7</div><div class="lesson-title">Responsive Grids</div><span class="lesson-row-arrow">&rarr;</span></a>
           <a class="lesson-row" href="../css/level-3/lesson8"><div class="lesson-num">8</div><div class="lesson-title">Template Areas</div><span class="lesson-row-arrow">&rarr;</span></a>
@@ -227,7 +221,7 @@
 <!-- FINAL CTA -->
 <section class="final-cta">
   <h2>Your CSS Path starts here</h2>
-  <p>Start with Lesson 1 and unlock each new level as you go, or explore the tools first if you would rather experiment.</p>
+  <p>Start with Lesson 1 and work through each level, jump straight to the topic you need, or explore the tools first if you would rather experiment.</p>
   <div class="final-btns">
     <a href="../css/level-1/lesson1" class="btn btn-primary">Start Lesson 1</a>
     <a href="../css-grid-generator" class="btn btn-secondary">CSS Grid Generator</a>
@@ -246,6 +240,7 @@
   </div>
 </footer>
 <script src="../assets/js/app.js"></script>
+<script src="../assets/js/progress.js"></script>
 <script>
   // ===========================================================
   // STUDENT ACCOUNT SYSTEM (mirrors the lesson pages' storage)
@@ -384,35 +379,35 @@
   }
 
   // ===========================================================
-  // PROGRESS TRACKING AND LEVEL LOCKING
+  // PROGRESS TRACKING (see assets/js/progress.js)
   // ===========================================================
   function readProgress() {
     return {
-      level1: JSON.parse(localStorage.getItem(getStorageKey('gridlock-level-1')) || '{"completed": 0, "unlocked": true}'),
-      level2: JSON.parse(localStorage.getItem(getStorageKey('gridlock-level-2')) || '{"completed": 0, "unlocked": false}'),
-      level3: JSON.parse(localStorage.getItem(getStorageKey('gridlock-level-3')) || '{"completed": 0, "unlocked": false}')
+      level1: GHProgress.readLevel('css', 1),
+      level2: GHProgress.readLevel('css', 2),
+      level3: GHProgress.readLevel('css', 3)
     };
   }
 
   function renderProgress() {
     const progress = readProgress();
 
-    // Overall progress (9 lessons total)
+    // Overall progress: each lesson is recorded on its own (9 lessons total)
     const totalCompleted = progress.level1.completed + progress.level2.completed + progress.level3.completed;
     const percentage = Math.round((totalCompleted / 9) * 100);
     document.getElementById('overall-progress-fill').style.width = percentage + '%';
     document.getElementById('progress-percentage').textContent = percentage;
     document.getElementById('lessons-completed').textContent = totalCompleted;
 
-    // Level 1 is always open. Level 2 opens once Level 1 is fully complete,
-    // and Level 3 opens once Level 2 is fully complete.
-    setLevel1Status(progress.level1.completed >= 3);
-    setLevelLockState(2, progress.level1.completed >= 3, progress.level2.completed >= 3);
-    setLevelLockState(3, progress.level2.completed >= 3, progress.level3.completed >= 3);
+    // Every level is open. A level shows as completed only once all 3 of its
+    // lessons have been passed.
+    [1, 2, 3].forEach(function (level) {
+      setLevelStatus(level, GHProgress.isLevelComplete('css', level));
+    });
   }
 
-  function setLevel1Status(completed) {
-    const statusEl = document.getElementById('level-1-status');
+  function setLevelStatus(levelNum, completed) {
+    const statusEl = document.getElementById('level-' + levelNum + '-status');
     if (!statusEl) return;
 
     if (completed) {
@@ -423,38 +418,6 @@
       statusEl.textContent = 'Available Now';
       statusEl.classList.remove('status-completed');
       statusEl.classList.add('status-available');
-    }
-  }
-
-  function setLevelLockState(levelNum, unlocked, completed) {
-    const cardEl = document.getElementById('level-item-' + levelNum);
-    const statusEl = document.getElementById('level-' + levelNum + '-status');
-    const lockedEl = document.getElementById('level-' + levelNum + '-locked');
-    const unlockedEl = document.getElementById('level-' + levelNum + '-unlocked');
-    if (!cardEl || !statusEl || !lockedEl || !unlockedEl) return;
-
-    if (unlocked) {
-      cardEl.classList.remove('locked');
-      statusEl.classList.remove('status-locked');
-      lockedEl.classList.add('hidden');
-      unlockedEl.classList.remove('hidden');
-
-      if (completed) {
-        statusEl.textContent = 'Level Completed';
-        statusEl.classList.remove('status-available');
-        statusEl.classList.add('status-completed');
-      } else {
-        statusEl.textContent = 'Available Now';
-        statusEl.classList.remove('status-completed');
-        statusEl.classList.add('status-available');
-      }
-    } else {
-      cardEl.classList.add('locked');
-      statusEl.textContent = 'Locked';
-      statusEl.classList.remove('status-available', 'status-completed');
-      statusEl.classList.add('status-locked');
-      lockedEl.classList.remove('hidden');
-      unlockedEl.classList.add('hidden');
     }
   }
 
