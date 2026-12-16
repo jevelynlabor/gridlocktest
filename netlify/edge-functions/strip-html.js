@@ -25,6 +25,7 @@ export const config = {
     "/google8afdd436e030df28.html",
     // Legacy URLs - see _redirects.
     "/lessons/*",
+    "/game/*",
     "/learn/choose-language.html",
     "/learn/start-*",
     "/guide.html",
