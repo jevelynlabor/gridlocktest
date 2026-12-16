@@ -16,7 +16,7 @@ The lesson lists on learn.html (one per path card) and learn/<path>.html are
 rebuilt from each lesson page's own <h1>, so lesson titles can't drift apart.
 
 It also checks every page's links: any link whose text mentions "generator"
-and points at the homepage or old /generator goes to GENERATOR_URL, the logo
+and points at the homepage goes to GENERATOR_URL, the logo
 goes to HOME_URL, and Cookie Preferences gets a real fallback. Any link left
 pointing at "#" or "" is printed as a WARNING.
 
@@ -729,9 +729,11 @@ def site_html_files():
 
 
 def _points_home_or_old_generator(href):
-    """True for '/', './', '../', '../../', 'index.html', 'generator', '../../generator' ..."""
+    """True for '/', './', '../', '../../', 'index.html' ...
+    /generator is not included: it is the tool page itself (noindexed), which the
+    /css-grid-generator landing page's "Open the CSS Grid Generator" buttons link to."""
     path = re.sub(r"^(\./|\.\./)+", "", href).lstrip("/")
-    return path in ("", "index", "index.html", "generator", "generator.html")
+    return path in ("", "index", "index.html")
 
 
 def _fix_link(m):

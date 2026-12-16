@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -20,174 +21,835 @@
 </script>
 
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CSS Gradient Generator | Gridlock Holmes</title>
-<!-- Favicon -->
-<link rel="icon" type="image/png" href="assets/images/GH-favicon.png">
-<link rel="shortcut icon" type="image/png" href="assets/images/GH-favicon.png">
-<link rel="apple-touch-icon" href="assets/images/GH-favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Gradient Generator - Build Visually | Gridlock Holmes</title>
+    <meta name="description" content="Create CSS gradients visually with the free Gridlock Holmes generator. Pick colours and direction, then copy CSS or Tailwind code in one click.">
+    <meta name="keywords" content="CSS gradient generator, linear gradient, radial gradient, conic gradient, text gradient, CSS background gradient, gradient tool, gradient editor, CSS colour picker, repeating gradient">
+    <meta name="robots" content="noindex, follow">
+    <link rel="canonical" href="https://gridlock-holmes.com/gradient">
 
-<!-- SEO -->
-<meta name="description" content="Free CSS gradient generator. Create linear, radial, conic and repeating gradients visually and copy clean CSS or Tailwind code instantly.">
-<meta name="keywords" content="CSS gradient generator, linear gradient generator, radial gradient CSS, conic gradient tool">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://gridlock-holmes.com/gradient">
+    <meta property="og:title" content="CSS Gradient Generator - Free Tool | Gridlock Holmes">
+    <meta property="og:description" content="Create beautiful CSS gradients with live preview. Generate linear & radial gradients, edit gradients visually in your own code.">
+    <meta property="og:url" content="https://gridlock-holmes.com/gradient">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://gridlock-holmes.com/assets/images/gholmes.png">
 
-<!-- Open Graph -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Gridlock Holmes">
-<meta property="og:title" content="CSS Gradient Generator | Gridlock Holmes">
-<meta property="og:description" content="Free CSS gradient generator. Create linear, radial, conic and repeating gradients visually and copy clean CSS or Tailwind code instantly.">
-<meta property="og:url" content="https://gridlock-holmes.com/gradient">
-<meta property="og:image" content="https://gridlock-holmes.com/assets/images/gholmes.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://gridlock-holmes.com/gradient">
+    <meta name="twitter:title" content="CSS Gradient Generator - Free Tool | Gridlock Holmes">
+    <meta name="twitter:description" content="Create beautiful CSS gradients with live preview. Generate linear & radial gradients, edit gradients visually in your own code.">
+    <meta name="twitter:image" content="https://gridlock-holmes.com/assets/images/gholmes.png">
 
-<!-- Twitter Card -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="CSS Gradient Generator | Gridlock Holmes">
-<meta name="twitter:description" content="Free CSS gradient generator. Create linear, radial, conic and repeating gradients visually and copy clean CSS or Tailwind code instantly.">
-<meta name="twitter:image" content="https://gridlock-holmes.com/assets/images/gholmes.png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Gridlock Holmes CSS Gradient Generator",
+      "applicationCategory": "DeveloperApplication",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "operatingSystem": "Web Browser",
+      "description": "Free CSS gradient generator with live preview. Create linear and radial gradients, paste existing code to edit gradients visually, and copy production-ready CSS.",
+      "url": "https://gridlock-holmes.com/gradient",
+      "featureList": [
+        "Linear Gradient Generator",
+        "Radial Gradient Generator",
+        "Live Preview",
+        "Code Editor Mode",
+        "Multi-format Output (CSS, Tailwind, SCSS, JavaScript)",
+        "Preset Gradient Library",
+        "Colour Picker",
+        "Direction Controls"
+      ]
+    }
+    </script>
 
-<link rel="stylesheet" href="assets/css/style.css">
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/images/GH-favicon.png">
+    <link rel="shortcut icon" type="image/png" href="assets/images/GH-favicon.png">
+    <link rel="apple-touch-icon" href="assets/images/GH-favicon.png">
 
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
-
-<nav>
-  <div class="nav-inner">
-    <a href="/" class="logo" aria-label="Gridlock Holmes home">
-      <img src="assets/images/gholmes.png" class="logo-gridlock" alt="Gridlock Holmes">
-    </a>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="./">Home</a></li>
-      <li><a href="/css-grid-generator">Generator</a></li>
-      <li><a href="learn">Learn</a></li>
-      <li><a href="gradient" class="active">Gradients</a></li>
-      <li><a href="grid-detective">Grid Detective</a></li>
-      <li><a href="educators">For Educators</a></li>
-      <li><a href="blog">Blog</a></li>
-      <li><a href="about">About</a></li>
-    </ul>
-    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</nav>
-
+<body class="overflow-x-hidden tool-page">
+    <nav>
+      <div class="nav-inner">
+        <a href="/" class="logo" aria-label="Gridlock Holmes home">
+          <img src="assets/images/gholmes.png" class="logo-gridlock" alt="Gridlock Holmes">
+        </a>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="./">Home</a></li>
+          <li><a href="/css-grid-generator">Generator</a></li>
+          <li><a href="learn">Learn</a></li>
+          <li><a href="css-gradient-generator" class="active">Gradients</a></li>
+          <li><a href="grid-detective">Grid Detective</a></li>
+          <li><a href="educators">For Educators</a></li>
+          <li><a href="blog">Blog</a></li>
+          <li><a href="about">About</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
 <!-- HERO -->
 <section class="hero">
   <div class="hero-inner">
-    <div class="hero-tag">Gradient Tool</div>
-    <h1> <em>Create CSS gradients visually</em>,<br> then copy the code</h1>
-    <p class="hero-sub">Choose your colours, direction and style visually. Fine tune where each colour appears, then copy the finished CSS in one click.</p>
-    <div class="hero-btns">
-      <a href="css-gradient-generator" class="btn btn-primary">Open Gradient Tool</a>
-      <a href="/css-grid-generator" class="btn btn-outline">CSS Grid Generator</a>
-    </div>
-    <p class="hero-trust">Free to use &bull; No signup needed &bull; Copies CSS instantly</p>
+    <div class="hero-tag">CSS Gradient Generator</div>
+    <h1><em>Free CSS gradient generator:</em> build and copy in seconds</h1>
+    <p class="hero-sub">Choose your gradient type, pick your colours and adjust the stops visually. When it looks right, copy the CSS or Tailwind code straight into your project.</p>
+  
   </div>
 </section>
+   
 
-<!-- FEATURES -->
-<section class="gradient-section" id="tool">
-  <div class="gradient-inner">
-    <div>
-      <div class="section-label">Features</div>
-      <h2 class="section-title">Everything you need to build the right gradient</h2>
-      <ul class="feature-list">
-        <li>Live preview - gradient updates in real time</li>
-        <li>Multiple colours – add, move and reorder colour stops</li>
-        <li>Control the direction – choose a preset direction or set your own angle</li>
-        <li>Copy in one click - CSS and Tailwind output</li>
-        <li>Share your gradient - shareable URL</li>
-        <li>Apply to grid layouts - use directly in the CSS Grid generator</li>
-      </ul>
-      <div class="btn-row">
-        <a href="css-gradient-generator" class="btn btn-primary">Open Gradient Tool</a>
-        <a href="learn" class="btn btn-secondary">Start Learning</a>
-      </div>
+    <div class="max-w-6xl mx-auto px-4 py-6" style="margin-top:-100px;">
+
+        <!-- Mode Tabs -->
+        <div class="mode-switcher flex mb-8 max-w-md mx-auto">
+            <button onclick="switchMode('generator')" id="mode-generator" class="mode-tab active flex-1 py-2.5 text-sm rounded-lg text-center">Generator</button>
+            <button onclick="switchMode('editor')" id="mode-editor" class="mode-tab flex-1 py-2.5 text-sm rounded-lg text-center">Code Editor</button>
+        </div>
+
+        <!-- ==================== GENERATOR MODE ==================== -->
+        <div id="panel-generator" class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_minmax(0,1fr)] gap-5 items-start">
+
+            <!-- Left: Controls -->
+            <div class="tool-card space-y-6">
+                <div class="tool-card-head"><span class="dot"></span>Controls</div>
+
+                <!-- Type -->
+                <div>
+                    <label class="field-label">Type</label>
+                    <select id="gen-type" class="w-full p-2.5 border rounded-lg text-sm" onchange="updateGenerator()">
+                        <option value="linear">Linear Gradient</option>
+                        <option value="radial">Radial Gradient</option>
+                        <option value="conic">Conic Gradient</option>
+                        <option value="text">Text Gradient</option>
+                    </select>
+                </div>
+
+                <!-- Direction (linear only) -->
+                <div id="gen-direction-wrap">
+                    <label class="field-label">Direction</label>
+                    <div class="dir-compass mb-3">
+                        <button onclick="setGenDir('to top left',this)" class="gen-dir dir-btn">↖</button>
+                        <button onclick="setGenDir('to top',this)" class="gen-dir dir-btn">↑</button>
+                        <button onclick="setGenDir('to top right',this)" class="gen-dir dir-btn">↗</button>
+                        <button onclick="setGenDir('to left',this)" class="gen-dir dir-btn">←</button>
+                        <span class="dir-center">dir</span>
+                        <button onclick="setGenDir('to right',this)" class="gen-dir dir-btn active">→</button>
+                        <button onclick="setGenDir('to bottom left',this)" class="gen-dir dir-btn">↙</button>
+                        <button onclick="setGenDir('to bottom',this)" class="gen-dir dir-btn">↓</button>
+                        <button onclick="setGenDir('to bottom right',this)" class="gen-dir dir-btn">↘</button>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <label class="text-xs text-gray-500 flex-shrink-0">Angle</label>
+                        <input type="range" id="gen-angle" min="0" max="360" value="90" class="flex-1" oninput="setGenAngle(this.value)">
+                        <span id="gen-angle-display" class="text-xs font-mono w-10 text-right">90°</span>
+                    </div>
+                </div>
+
+                <!-- Radial shape (radial only) -->
+                <div id="gen-radial-wrap" class="hidden">
+                    <label class="field-label">Shape</label>
+                    <select id="gen-radial-shape" class="w-full p-2.5 border rounded-lg text-sm" onchange="updateGenerator()">
+                        <option value="circle">Circle</option>
+                        <option value="ellipse">Ellipse</option>
+                    </select>
+                </div>
+
+                <!-- Conic controls (conic only) -->
+                <div id="gen-conic-wrap" class="hidden">
+                    <label class="field-label">Starting Angle</label>
+                    <div class="flex items-center gap-3">
+                        <input type="range" id="gen-conic-angle" min="0" max="360" value="0" class="flex-1" oninput="updateGenerator();document.getElementById('conic-angle-display').textContent=this.value+'°'">
+                        <span id="conic-angle-display" class="text-xs font-mono w-10 text-right">0°</span>
+                    </div>
+                    <label class="flex items-center gap-2 mt-3 text-xs text-gray-600 cursor-pointer">
+                        <input type="checkbox" id="gen-conic-repeating" onchange="updateGenerator()">
+                        Repeating pattern
+                    </label>
+                </div>
+
+                <!-- Text gradient controls (text only) -->
+                <div id="gen-text-wrap" class="hidden space-y-4">
+                    <div>
+                        <label class="field-label">Preview Text</label>
+                        <input type="text" id="gen-text-input" value="Gridlock Holmes" class="w-full p-2.5 border rounded-lg text-sm" oninput="updateGenerator()" placeholder="Type your text here">
+                    </div>
+                    <div>
+                        <label class="field-label">Font Size</label>
+                        <div class="flex items-center gap-3">
+                            <input type="range" id="gen-text-size" min="24" max="96" value="48" class="flex-1" oninput="updateGenerator();document.getElementById('text-size-display').textContent=this.value+'px'">
+                            <span id="text-size-display" class="text-xs font-mono w-12 text-right">48px</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="field-label">Font Weight</label>
+                        <select id="gen-text-weight" class="w-full p-2.5 border rounded-lg text-sm" onchange="updateGenerator()">
+                            <option value="400">Regular (400)</option>
+                            <option value="500">Medium (500)</option>
+                            <option value="600">Semi-bold (600)</option>
+                            <option value="700" selected>Bold (700)</option>
+                            <option value="900">Black (900)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Colour Stops -->
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <label class="field-label mb-0">Colour Stops</label>
+                        <button onclick="addStop()" class="text-xs bg-blue-100 text-blue-700 px-2.5 py-1 rounded-md font-semibold hover:bg-blue-200 transition">+ Add Stop</button>
+                    </div>
+                    <div id="gen-stops" class="space-y-2.5"></div>
+                </div>
+
+                <!-- Presets -->
+                <div>
+                    <label class="field-label">Presets</label>
+                    <div id="gen-presets" class="grid grid-cols-5 gap-2"></div>
+                </div>
+            </div>
+
+            <!-- Center: Live Preview -->
+            <div class="tool-card lg:sticky lg:top-[76px]">
+                <div class="tool-card-head"><span class="dot"></span>Live Preview</div>
+                <div class="preview-frame">
+                    <div id="gradient-preview" class="rounded-lg"></div>
+                </div>
+                <div class="size-switch mt-4">
+                    <button onclick="setPreviewSize('square',this)" id="size-square" class="size-btn text-xs py-1.5">Square</button>
+                    <button onclick="setPreviewSize('wide',this)" class="size-btn text-xs py-1.5">Wide</button>
+                    <button onclick="setPreviewSize('tall',this)" class="size-btn text-xs py-1.5">Tall</button>
+                    <button onclick="setPreviewSize('full',this)" class="size-btn text-xs py-1.5">Full</button>
+                </div>
+                <p class="text-xs text-gray-400 mt-3 text-center">Preview shape doesn't affect your generated code</p>
+            </div>
+
+            <!-- Right: Code Output -->
+            <div class="tool-card lg:sticky lg:top-[76px]">
+                <div class="tool-card-head"><span class="dot"></span>Generated Code</div>
+
+                <!-- Format tabs -->
+                <div class="flex gap-1.5 mb-3 flex-wrap">
+                    <button onclick="setGenFormat('css',this)" class="format-tab active text-xs px-3 py-1.5 border rounded-md">CSS</button>
+                    <button onclick="setGenFormat('tailwind',this)" class="format-tab text-xs px-3 py-1.5 border rounded-md">Tailwind</button>
+                    <button onclick="setGenFormat('scss',this)" class="format-tab text-xs px-3 py-1.5 border rounded-md">SCSS</button>
+                    <button onclick="setGenFormat('js',this)" class="format-tab text-xs px-3 py-1.5 border rounded-md">JavaScript</button>
+                </div>
+
+                <div class="code-panel">
+                    <div class="code-panel-bar">
+                        <div class="code-panel-dots"><span></span><span></span><span></span></div>
+                        <span class="text-xs text-gray-500 font-mono">output</span>
+                    </div>
+                    <pre id="gen-code-output" class="text-green-400 p-4 text-sm overflow-x-auto leading-relaxed code-output-lg"></pre>
+                </div>
+
+                <button onclick="copyGenCode()" id="gen-copy-btn" class="mt-3 w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-lg transition">
+                    Copy to Clipboard
+                </button>
+            </div>
+        </div>
+
+        <!-- ==================== EDITOR MODE ==================== -->
+        <div id="panel-editor" class="hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+
+                <!-- Left: Code Input -->
+                <div class="tool-card">
+                    <div class="tool-card-head"><span class="dot"></span>Paste Your CSS</div>
+                    <textarea id="editor-input" class="code-area w-full p-4 border-2 rounded-lg text-sm leading-relaxed" rows="14" placeholder=".hero {
+  background: linear-gradient(to right, #667eea, #764ba2);
+  padding: 4rem 2rem;
+}
+
+.card {
+  background: #f3f4f6;
+  border-radius: 12px;
+}" oninput="parseEditorCode()"></textarea>
+                    <p class="text-xs text-gray-500 mt-2">Paste any CSS containing gradients or background colours. We'll detect them and let you edit visually.</p>
+                </div>
+
+                <!-- Right: Detected Gradients -->
+                <div class="tool-card">
+                    <div class="tool-card-head"><span class="dot"></span>Detected Backgrounds</div>
+                    <div id="editor-detected" class="space-y-4">
+                        <div class="text-center py-12 text-gray-400">
+                            
+                            <p>Paste CSS code on the left to detect and edit gradients</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Updated code output -->
+            <div class="tool-card mt-5">
+                <div class="flex items-center justify-between tool-card-head">
+                    <span><span class="dot"></span> Updated Code</span>
+                    <button onclick="copyEditorCode()" id="editor-copy-btn" class="py-1.5 px-4 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg transition normal-case tracking-normal">
+                        Copy
+                    </button>
+                </div>
+                <div class="code-panel">
+                    <div class="code-panel-bar">
+                        <div class="code-panel-dots"><span></span><span></span><span></span></div>
+                        <span class="text-xs text-gray-500 font-mono">output</span>
+                    </div>
+                    <pre id="editor-code-output" class="text-green-400 p-4 text-sm overflow-x-auto leading-relaxed code-output-sm">Paste code above to see updated output here</pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEO Content Section -->
+        <div class="mt-10 max-w-3xl mx-auto">
+            <div class="tool-card p-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4">How to Use CSS Gradients</h2>
+
+                <div class="space-y-4 text-gray-700 leading-relaxed">
+                    <p>
+                        CSS gradients let you create smooth colour transitions without images. A colour stop is a point where you choose a specific colour in the gradient. They are resolution-independent, fast to render, and fully controllable through code. This tool helps you build them visually and generates production-ready CSS.
+                    </p>
+
+                    <h3 class="text-lg font-semibold text-gray-800 mt-6">Linear Gradients</h3>
+                    <p>
+                        A linear gradient transitions between colours along a straight line. You control the direction (using keywords like <code class="bg-gray-100 px-1 rounded text-sm">to right</code> or angles like <code class="bg-gray-100 px-1 rounded text-sm">135deg</code>) and the colour stops.
+                    </p>
+                    <pre class="bg-gray-100 p-3 rounded-lg text-sm overflow-x-auto">background: linear-gradient(to right, #6366F1, #EC4899);</pre>
+
+                    <h3 class="text-lg font-semibold text-gray-800 mt-6">Radial Gradients</h3>
+                    <p>
+                        A radial gradient radiates outward from a centre point. You can create circular or elliptical shapes, and control where the gradient starts.
+                    </p>
+                    <pre class="bg-gray-100 p-3 rounded-lg text-sm overflow-x-auto">background: radial-gradient(circle, #6366F1, #EC4899);</pre>
+
+                    <h3 class="text-lg font-semibold text-gray-800 mt-6">Multiple Colour Stops</h3>
+                    <p>
+                        Gradients aren't limited to two colours. Add as many stops as you need to create complex transitions. Each stop can include an optional position percentage.
+                    </p>
+                    <pre class="bg-gray-100 p-3 rounded-lg text-sm overflow-x-auto">background: linear-gradient(to right, #667eea 0%, #764ba2 50%, #f093fb 100%);</pre>
+
+                    <h3 class="text-lg font-semibold text-gray-800 mt-6">Conic Gradients</h3>
+                    <p>
+                        A conic gradient sweeps colours around a centre point, like a colour wheel or pie chart. The transition follows the circumference of a circle rather than a straight line or radiating outward.
+                    </p>
+                    <pre class="bg-gray-100 p-3 rounded-lg text-sm overflow-x-auto">background: conic-gradient(from 45deg, #667eea, #764ba2, #667eea);</pre>
+                    <p>
+                        Conic gradients are particularly useful for creating pie charts, colour wheels, loading spinners, and starburst patterns using pure CSS, no images or JavaScript needed, which means no images or JavaScript is needed. The <code class="bg-gray-100 px-1 rounded text-sm">from</code> keyword sets the starting angle, and you can use <code class="bg-gray-100 px-1 rounded text-sm">repeating-conic-gradient</code> for pinwheel effects.
+                    </p>
+
+                    <h3 class="text-lg font-semibold text-gray-800 mt-6">Text Gradients</h3>
+                    <p>
+                        CSS can apply gradients directly to text rather than backgrounds. This technique uses <code class="bg-gray-100 px-1 rounded text-sm">background-clip: text</code> to clip a gradient to the shape of the text, creating eye-catching headings and brand elements.
+                    </p>
+                    <pre class="bg-gray-100 p-3 rounded-lg text-sm overflow-x-auto">.gradient-text {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}</pre>
+                    <p>
+                        Text gradients are widely used on modern landing pages, particularly for hero headings and call-to-action elements. The <code class="bg-gray-100 px-1 rounded text-sm">-webkit-</code> prefixed properties are still needed for Safari and Chrome compatibility, though the unprefixed <code class="bg-gray-100 px-1 rounded text-sm">background-clip: text</code> is supported in all modern browsers.
+                    </p>
+
+                    <h3 class="text-lg font-semibold text-gray-800 mt-6">Browser Support</h3>
+                    <p>
+                        CSS gradients are supported in all modern browsers including Chrome, Firefox, Safari, Edge, and Opera. No vendor prefixes are needed for current browser versions.
+                    </p>
+
+                    <div class="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                        <p class="text-sm text-blue-800">
+                            <strong>Looking for CSS Grid?</strong> Use our <a href="css-grid-generator" class="underline font-medium">CSS Grid Generator</a> to build grid layouts visually, or explore our <a class='underline font-medium' href='learn'>free learning path</a> to master CSS Grid from scratch.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
-    <div>
-      <div class="tool-frameimage">
-        <img src="assets/images/gradient-gh.gif" alt="CSS Gradient Tool">
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- AD BAND -->
-<div class="ad-band">
-  <!-- Gradients 1 -->
-  <ins class="adsbygoogle"
-       style="display:inline-block;width:728px;height:90px"
-       data-ad-client="ca-pub-5252260984864192"
-       data-ad-slot="1032037644"></ins>
-  <script>
-       (adsbygoogle = window.adsbygoogle || []).push({});
-  </script>
-</div>
+    <script>
+    // Mobile nav toggle
+    (function(){
+        var hamburger = document.getElementById('hamburger');
+        var navLinks = document.getElementById('navLinks');
+        if (hamburger && navLinks) {
+            hamburger.addEventListener('click', function(){
+                var open = navLinks.classList.toggle('open');
+                hamburger.classList.toggle('open', open);
+                hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+            });
+        }
+    })();
+    </script>
 
-<!-- GRADIENT TYPES -->
-<section class="types-section">
-  <div class="types-inner">
-    <div class="section-label">Gradient Types</div>
-    <h2 class="section-title">Four types of CSS gradient</h2>
-    <p class="section-description">The tool supports all four CSS gradient types. Switch between them instantly.</p>
-    <div class="type-grid">
-      <div class="type-card">
-        <div class="type-swatch type-swatch-linear"></div>
-        <div class="type-label">Linear<div class="type-sub">Colours transition in a straight line</div></div>
-      </div>
-      <div class="type-card">
-        <div class="type-swatch type-swatch-radial"></div>
-        <div class="type-label">Radial<div class="type-sub">Colours spread outwards from a centre point</div></div>
-      </div>
-      <div class="type-card">
-        <div class="type-swatch type-swatch-conic"></div>
-        <div class="type-label">Conic<div class="type-sub">Colours rotate around a centre point</div></div>
-      </div>
-      <div class="type-card">
-        <div class="type-swatch type-swatch-repeating"></div>
-        <div class="type-label">Repeating<div class="type-sub">Repeats the same gradient pattern automatically</div></div>
-      </div>
-    </div>
-  </div>
-</section>
+    <script>
+    // ═══════════════════════════════════════════════════════════
+    // STATE
+    // ═══════════════════════════════════════════════════════════
+    var genDir = 'to right';
+    var genAngle = 90;
+    var genUseAngle = false;
+    var genFormat = 'css';
+    var genStops = [
+        {color:'#6366F1', position:0},
+        {color:'#EC4899', position:100}
+    ];
 
-<!-- AD BAND -->
-<div class="ad-band">
-  <!-- Gradients 2 -->
-  <ins class="adsbygoogle"
-       style="display:inline-block;width:728px;height:90px"
-       data-ad-client="ca-pub-5252260984864192"
-       data-ad-slot="7405874309"></ins>
-  <script>
-       (adsbygoogle = window.adsbygoogle || []).push({});
-  </script>
-</div>
+    var presets = [
+        {name:'Sunset', stops:['#f12711','#f5af19']},
+        {name:'Ocean', stops:['#2193b0','#6dd5ed']},
+        {name:'Forest', stops:['#134E5E','#71B280']},
+        {name:'Violet', stops:['#7F00FF','#E100FF']},
+        {name:'Peach', stops:['#ED4264','#FFEDBC']},
+        {name:'Midnight', stops:['#232526','#414345']},
+        {name:'Coral', stops:['#ff9966','#ff5e62']},
+        {name:'Arctic', stops:['#2BC0E4','#EAECC6']},
+        {name:'Berry', stops:['#8E2DE2','#4A00E0']},
+        {name:'Dawn', stops:['#F3904F','#3B4371']},
+        {name:'Mint', stops:['#00b09b','#96c93d']},
+        {name:'Candy', stops:['#fc5c7d','#6a82fb']},
+        {name:'Dusk', stops:['#2c3e50','#fd746c']},
+        {name:'Sky', stops:['#1CB5E0','#000851']},
+        {name:'Warm', stops:['#F09819','#EDDE5D']}
+    ];
 
-<!-- FINAL CTA -->
-<section class="final-cta">
-  <h2>Ready to build your gradient?</h2>
-  <p>Use the tool above, then copy the CSS straight into your project.</p>
-  <div class="final-btns">
-    <a href="css-gradient-generator" class="btn btn-primary">Open Gradient Tool</a>
-    <a href="css-grid-generator" class="btn btn-secondary">CSS Grid Generator</a>
-    <a href="learn" class="btn btn-secondary">Start Learning</a>
-  </div>
-</section>
+    // Editor state
+    var detectedGradients = [];
 
-<footer>
-  <div class="footer-inner">
-    <div class="footer-logo">&copy; 2026 <strong>Gridlock Holmes</strong>. Built in the UK. Free CSS Grid tools and learning.</div>
-    <div class="footer-links">
-      <a href="privacy">Privacy Policy</a><a href="terms">Terms</a><a href="cookies">Cookie Policy</a><a href="/cookies" class="cky-banner-element" onclick="return false;">Cookie Preferences</a>
-      <a href="contact">Contact</a><a href="blog">Blog</a>
-      <a href="css-grid-cheat-sheet">CSS Grid Cheat Sheet</a>
-      <a href="glossary">Glossary</a>
-    </div>
-  </div>
-</footer>
-<script src="assets/js/app.js"></script>
+    // ═══════════════════════════════════════════════════════════
+    // MODE SWITCHING
+    // ═══════════════════════════════════════════════════════════
+    function switchMode(mode) {
+        document.getElementById('panel-generator').classList.toggle('hidden', mode !== 'generator');
+        document.getElementById('panel-editor').classList.toggle('hidden', mode !== 'editor');
+        document.querySelectorAll('.mode-tab').forEach(function(t){ t.classList.remove('active'); t.classList.add('text-gray-600'); });
+        document.getElementById('mode-' + mode).classList.add('active');
+        document.getElementById('mode-' + mode).classList.remove('text-gray-600');
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // GENERATOR MODE
+    // ═══════════════════════════════════════════════════════════
+    function setGenDir(dir, btn) {
+        genDir = dir;
+        genUseAngle = false;
+        document.querySelectorAll('.gen-dir').forEach(function(b){ b.classList.remove('active'); });
+        if (btn) btn.classList.add('active');
+        updateGenerator();
+    }
+
+    function setGenAngle(val) {
+        genAngle = parseInt(val);
+        genUseAngle = true;
+        document.getElementById('gen-angle-display').textContent = val + '°';
+        document.querySelectorAll('.gen-dir').forEach(function(b){ b.classList.remove('active'); });
+        updateGenerator();
+    }
+
+    function setGenFormat(fmt, btn) {
+        genFormat = fmt;
+        document.querySelectorAll('.format-tab').forEach(function(t){ t.classList.remove('active'); });
+        if (btn) btn.classList.add('active');
+        updateGenerator();
+    }
+
+    function addStop() {
+        if (genStops.length >= 6) return;
+        genStops.push({color: '#888888', position: 100});
+        // Redistribute positions evenly
+        genStops.forEach(function(s, i) { s.position = Math.round((i / (genStops.length - 1)) * 100); });
+        renderStops();
+        updateGenerator();
+    }
+
+    function removeStop(idx) {
+        if (genStops.length <= 2) return;
+        genStops.splice(idx, 1);
+        renderStops();
+        updateGenerator();
+    }
+
+    function updateStopColor(idx, val) {
+        genStops[idx].color = val;
+        updateGenerator();
+    }
+
+    function updateStopPosition(idx, val) {
+        genStops[idx].position = parseInt(val);
+        document.getElementById('stop-pos-display-' + idx).textContent = val + '%';
+        updateGenerator();
+    }
+
+    function renderStops() {
+        var container = document.getElementById('gen-stops');
+        container.innerHTML = '';
+        genStops.forEach(function(stop, i) {
+            var row = document.createElement('div');
+            row.className = 'flex items-center gap-2';
+            row.innerHTML =
+                '<input type="color" value="' + stop.color + '" class="w-8 h-8 rounded cursor-pointer border flex-shrink-0" oninput="updateStopColor(' + i + ',this.value)">' +
+                '<input type="range" min="0" max="100" value="' + stop.position + '" class="flex-1" oninput="updateStopPosition(' + i + ',this.value)">' +
+                '<span id="stop-pos-display-' + i + '" class="text-xs font-mono w-8 text-right">' + stop.position + '%</span>' +
+                (genStops.length > 2 ? '<button onclick="removeStop(' + i + ')" class="text-red-400 hover:text-red-600 text-sm flex-shrink-0">✕</button>' : '<span class="w-4"></span>');
+            container.appendChild(row);
+        });
+    }
+
+    function renderPresets() {
+        var container = document.getElementById('gen-presets');
+        container.innerHTML = '';
+        presets.forEach(function(p, i) {
+            var btn = document.createElement('button');
+            btn.className = 'preset-swatch w-full aspect-square rounded-lg border cursor-pointer';
+            btn.style.background = 'linear-gradient(135deg, ' + p.stops.join(', ') + ')';
+            btn.title = p.name;
+            btn.onclick = function() {
+                genStops = p.stops.map(function(c, j) {
+                    return {color: c, position: Math.round((j / (p.stops.length - 1)) * 100)};
+                });
+                renderStops();
+                updateGenerator();
+            };
+            container.appendChild(btn);
+        });
+    }
+
+    function buildGradientString() {
+        var type = document.getElementById('gen-type').value;
+        var stopsStr = genStops.map(function(s) { return s.color + ' ' + s.position + '%'; }).join(', ');
+        
+        if (type === 'radial') {
+            var shape = document.getElementById('gen-radial-shape').value;
+            return 'radial-gradient(' + shape + ', ' + stopsStr + ')';
+        } else if (type === 'conic') {
+            var conicAngle = document.getElementById('gen-conic-angle').value;
+            var repeating = document.getElementById('gen-conic-repeating').checked;
+            var fn = repeating ? 'repeating-conic-gradient' : 'conic-gradient';
+            var from = conicAngle > 0 ? 'from ' + conicAngle + 'deg, ' : '';
+            return fn + '(' + from + stopsStr + ')';
+        } else {
+            var direction = genUseAngle ? genAngle + 'deg' : genDir;
+            return 'linear-gradient(' + direction + ', ' + stopsStr + ')';
+        }
+    }
+
+    function updateGenerator() {
+        var type = document.getElementById('gen-type').value;
+        document.getElementById('gen-direction-wrap').classList.toggle('hidden', type !== 'linear' && type !== 'text');
+        document.getElementById('gen-radial-wrap').classList.toggle('hidden', type !== 'radial');
+        document.getElementById('gen-conic-wrap').classList.toggle('hidden', type !== 'conic');
+        document.getElementById('gen-text-wrap').classList.toggle('hidden', type !== 'text');
+        
+        var gradStr = buildGradientString();
+        var preview = document.getElementById('gradient-preview');
+        
+        // Text gradient gets special preview
+        if (type === 'text') {
+            var text = document.getElementById('gen-text-input').value || 'Preview';
+            var fontSize = document.getElementById('gen-text-size').value;
+            var fontWeight = document.getElementById('gen-text-weight').value;
+            // For text type, buildGradientString returns a linear-gradient
+            preview.innerHTML = '<div style="font-size:' + fontSize + 'px;font-weight:' + fontWeight + ';background:' + gradStr + ';-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:flex;align-items:center;justify-content:center;height:100%;line-height:1.2;text-align:center;padding:16px;word-break:break-word;">' + text.replace(/</g,'&lt;') + '</div>';
+            preview.style.background = 'none';
+            preview.style.borderRadius = '';
+        } else {
+            preview.innerHTML = '';
+            preview.style.background = gradStr;
+            if (type === 'conic') {
+                preview.style.borderRadius = '50%';
+            } else {
+                preview.style.borderRadius = '';
+            }
+        }
+        
+        // Generate code
+        var code = '';
+        if (type === 'text') {
+            if (genFormat === 'css') {
+                code = '.gradient-text {\n  background: ' + gradStr + ';\n  -webkit-background-clip: text;\n  -webkit-text-fill-color: transparent;\n  background-clip: text;\n}';
+            } else if (genFormat === 'tailwind') {
+                code = '<span\n  class="bg-clip-text text-transparent"\n  style="background-image: ' + gradStr + '"\n>\n  Your text here\n</span>';
+            } else if (genFormat === 'scss') {
+                var stopsVars = genStops.map(function(s, i) { return '$color-' + (i+1) + ': ' + s.color + ';'; }).join('\n');
+                code = stopsVars + '\n\n@mixin gradient-text($gradient) {\n  background: $gradient;\n  -webkit-background-clip: text;\n  -webkit-text-fill-color: transparent;\n  background-clip: text;\n}\n\n.gradient-text {\n  @include gradient-text(' + gradStr + ');\n}';
+            } else if (genFormat === 'js') {
+                code = "const gradientTextStyles = {\n  background: '" + gradStr + "',\n  WebkitBackgroundClip: 'text',\n  WebkitTextFillColor: 'transparent',\n  backgroundClip: 'text'\n};";
+            }
+        } else {
+            if (genFormat === 'css') {
+                code = '.element {\n  background: ' + gradStr + ';\n}';
+            } else if (genFormat === 'tailwind') {
+                code = '<div style="background: ' + gradStr + ';">\n  <!-- Your content -->\n</div>';
+            } else if (genFormat === 'scss') {
+                var stopsVars = genStops.map(function(s, i) { return '$color-' + (i+1) + ': ' + s.color + ';'; }).join('\n');
+                var scssStops = genStops.map(function(s, i) { return '$color-' + (i+1) + ' ' + s.position + '%'; }).join(', ');
+                if (type === 'radial') {
+                    var shape = document.getElementById('gen-radial-shape').value;
+                    code = stopsVars + '\n\n.element {\n  background: radial-gradient(' + shape + ', ' + scssStops + ');\n}';
+                } else if (type === 'conic') {
+                    var conicAngle = document.getElementById('gen-conic-angle').value;
+                    var repeating = document.getElementById('gen-conic-repeating').checked;
+                    var fn = repeating ? 'repeating-conic-gradient' : 'conic-gradient';
+                    var from = conicAngle > 0 ? 'from ' + conicAngle + 'deg, ' : '';
+                    code = stopsVars + '\n\n.element {\n  background: ' + fn + '(' + from + scssStops + ');\n}';
+                } else {
+                    var direction = genUseAngle ? genAngle + 'deg' : genDir;
+                    code = stopsVars + '\n\n.element {\n  background: linear-gradient(' + direction + ', ' + scssStops + ');\n}';
+                }
+            } else if (genFormat === 'js') {
+                code = "const styles = {\n  background: '" + gradStr + "'\n};";
+            }
+        }
+        
+        document.getElementById('gen-code-output').textContent = code;
+    }
+
+    function copyGenCode() {
+        var code = document.getElementById('gen-code-output').textContent;
+        navigator.clipboard.writeText(code).then(function() {
+            var btn = document.getElementById('gen-copy-btn');
+            btn.textContent = '✓ Copied!';
+            btn.classList.replace('bg-blue-600', 'bg-green-600');
+            setTimeout(function() {
+                btn.textContent = '📋 Copy to Clipboard';
+                btn.classList.replace('bg-green-600', 'bg-blue-600');
+            }, 2000);
+        });
+    }
+
+    function setPreviewSize(size, btn) {
+        var el = document.getElementById('gradient-preview');
+        if (size === 'square') {
+            el.style.height = '';
+            el.style.width = '100%';
+            el.style.maxWidth = '320px';
+            el.style.aspectRatio = '1 / 1';
+            el.style.margin = '0 auto';
+        } else {
+            el.style.aspectRatio = '';
+            el.style.maxWidth = '';
+            el.style.margin = '';
+            el.style.height = size === 'wide' ? '160px' : size === 'tall' ? '480px' : '200px';
+            el.style.width = size === 'full' ? '100%' : '';
+        }
+
+        document.querySelectorAll('.size-btn').forEach(function(b){ b.classList.remove('active'); });
+        if (btn) btn.classList.add('active');
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // EDITOR MODE
+    // ═══════════════════════════════════════════════════════════
+    function parseEditorCode() {
+        var code = document.getElementById('editor-input').value;
+        detectedGradients = [];
+        
+        // Find all background/background-image declarations
+        var regex = /([\w\-\.#>\s:]+)\{([^}]*)\}/g;
+        var match;
+        
+        while ((match = regex.exec(code)) !== null) {
+            var selector = match[1].trim();
+            var body = match[2];
+            
+            // Find background properties
+            var bgMatch = body.match(/background(?:-image)?\s*:\s*([^;]+);?/);
+            if (bgMatch) {
+                var bgValue = bgMatch[1].trim();
+                var gradMatch = bgValue.match(/(linear|radial)-gradient\(([^)]+)\)/);
+                
+                if (gradMatch) {
+                    var gradType = gradMatch[1];
+                    var gradArgs = gradMatch[2];
+                    
+                    // Parse the gradient arguments
+                    var parts = gradArgs.split(',').map(function(p) { return p.trim(); });
+                    var direction = 'to right';
+                    var colors = [];
+                    
+                    // Check if first part is a direction/shape
+                    if (parts[0] && (parts[0].startsWith('to ') || /^\d+deg$/.test(parts[0]) || parts[0] === 'circle' || parts[0] === 'ellipse')) {
+                        direction = parts[0];
+                        parts = parts.slice(1);
+                    }
+                    
+                    parts.forEach(function(p) {
+                        var colorMatch = p.match(/(#[0-9a-fA-F]{3,8}|rgba?\([^)]+\)|[a-z]+)/);
+                        var posMatch = p.match(/(\d+)%/);
+                        if (colorMatch) {
+                            colors.push({
+                                color: colorMatch[1],
+                                position: posMatch ? parseInt(posMatch[1]) : null,
+                                original: p
+                            });
+                        }
+                    });
+                    
+                    if (colors.length >= 2) {
+                        // Auto-assign positions if missing
+                        colors.forEach(function(c, i) {
+                            if (c.position === null) c.position = Math.round((i / (colors.length - 1)) * 100);
+                        });
+                        
+                        detectedGradients.push({
+                            selector: selector,
+                            type: gradType,
+                            direction: direction,
+                            colors: colors,
+                            fullMatch: bgMatch[0],
+                            fullValue: bgValue
+                        });
+                    }
+                } else if (/^#[0-9a-fA-F]{3,8}$/.test(bgValue) || /^rgba?\(/.test(bgValue) || /^[a-z]+$/.test(bgValue)) {
+                    // Solid colour
+                    detectedGradients.push({
+                        selector: selector,
+                        type: 'solid',
+                        color: bgValue,
+                        fullMatch: bgMatch[0],
+                        fullValue: bgValue
+                    });
+                }
+            }
+        }
+        
+        renderDetected();
+        updateEditorOutput();
+    }
+
+    function renderDetected() {
+        var container = document.getElementById('editor-detected');
+        
+        if (detectedGradients.length === 0) {
+            container.innerHTML = '<div class="text-center py-12 text-gray-400"><p>No gradients or background colours detected</p></div>';
+            return;
+        }
+        
+        container.innerHTML = '';
+        detectedGradients.forEach(function(g, idx) {
+            var card = document.createElement('div');
+            card.className = 'border rounded-lg p-4';
+            card.style.borderColor = 'var(--border)';
+            card.style.background = 'var(--bg2)';
+            
+            var previewBg = '';
+            var controlsHtml = '';
+            
+            if (g.type === 'solid') {
+                previewBg = g.color;
+                controlsHtml = '<div class="flex items-center gap-2 mt-3">' +
+                    '<label class="text-xs text-gray-500">Colour:</label>' +
+                    '<input type="color" value="' + (g.color.startsWith('#') ? g.color : '#888888') + '" class="w-8 h-8 rounded cursor-pointer border" oninput="updateDetectedSolid(' + idx + ',this.value)">' +
+                    '</div>';
+            } else {
+                previewBg = g.type + '-gradient(' + g.direction + ', ' + g.colors.map(function(c) { return c.color + ' ' + c.position + '%'; }).join(', ') + ')';
+                controlsHtml = '<div class="space-y-2 mt-3">';
+                g.colors.forEach(function(c, ci) {
+                    controlsHtml += '<div class="flex items-center gap-2">' +
+                        '<input type="color" value="' + (c.color.startsWith('#') ? c.color : '#888888') + '" class="w-7 h-7 rounded cursor-pointer border flex-shrink-0" oninput="updateDetectedColor(' + idx + ',' + ci + ',this.value)">' +
+                        '<input type="range" min="0" max="100" value="' + c.position + '" class="flex-1" oninput="updateDetectedPosition(' + idx + ',' + ci + ',this.value)">' +
+                        '<span class="text-xs font-mono w-8 text-right">' + c.position + '%</span>' +
+                        '</div>';
+                });
+                controlsHtml += '</div>';
+            }
+            
+            card.innerHTML =
+                '<div class="flex items-center justify-between mb-2">' +
+                    '<code class="text-sm font-semibold text-blue-700">' + g.selector + '</code>' +
+                    '<span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded">' + g.type + '</span>' +
+                '</div>' +
+                '<div class="h-12 rounded border" style="background:' + previewBg + ';" id="editor-preview-' + idx + '"></div>' +
+                controlsHtml;
+            
+            container.appendChild(card);
+        });
+    }
+
+    function updateDetectedColor(gradIdx, colorIdx, val) {
+        detectedGradients[gradIdx].colors[colorIdx].color = val;
+        refreshDetectedPreview(gradIdx);
+        updateEditorOutput();
+    }
+
+    function updateDetectedPosition(gradIdx, colorIdx, val) {
+        detectedGradients[gradIdx].colors[colorIdx].position = parseInt(val);
+        refreshDetectedPreview(gradIdx);
+        updateEditorOutput();
+    }
+
+    function updateDetectedSolid(gradIdx, val) {
+        detectedGradients[gradIdx].color = val;
+        document.getElementById('editor-preview-' + gradIdx).style.background = val;
+        updateEditorOutput();
+    }
+
+    function refreshDetectedPreview(idx) {
+        var g = detectedGradients[idx];
+        var bg = g.type + '-gradient(' + g.direction + ', ' + g.colors.map(function(c) { return c.color + ' ' + c.position + '%'; }).join(', ') + ')';
+        document.getElementById('editor-preview-' + idx).style.background = bg;
+    }
+
+    function updateEditorOutput() {
+        var code = document.getElementById('editor-input').value;
+        
+        detectedGradients.forEach(function(g) {
+            var newValue = '';
+            if (g.type === 'solid') {
+                newValue = 'background: ' + g.color + ';';
+            } else {
+                var stopsStr = g.colors.map(function(c) { return c.color + ' ' + c.position + '%'; }).join(', ');
+                newValue = 'background: ' + g.type + '-gradient(' + g.direction + ', ' + stopsStr + ');';
+            }
+            code = code.replace(g.fullMatch, newValue);
+        });
+        
+        document.getElementById('editor-code-output').textContent = code;
+    }
+
+    function copyEditorCode() {
+        var code = document.getElementById('editor-code-output').textContent;
+        navigator.clipboard.writeText(code).then(function() {
+            var btn = document.getElementById('editor-copy-btn');
+            btn.textContent = '✓ Copied!';
+            btn.classList.replace('bg-blue-600', 'bg-green-600');
+            setTimeout(function() {
+                btn.textContent = '📋 Copy';
+                btn.classList.replace('bg-green-600', 'bg-blue-600');
+            }, 2000);
+        });
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // INIT
+    // ═══════════════════════════════════════════════════════════
+    renderStops();
+    renderPresets();
+    updateGenerator();
+    setPreviewSize('square', document.getElementById('size-square'));
+    </script>
+
+    <footer class="bg-gray-800 text-gray-400 py-8 mt-8">
+        <div class="max-w-5xl mx-auto px-4 text-center text-sm">
+            <div class="flex justify-center gap-6 mb-4 flex-wrap">
+                <a class='hover:text-white transition' href='privacy'>Privacy Policy</a>
+                <a class='hover:text-white transition' href='terms'>Terms</a>
+                <a class='hover:text-white transition' href='cookies'>Cookie Policy</a>
+                <a class='hover:text-white transition cky-banner-element' href='/cookies' onclick='return false;'>Cookie Preferences</a>
+                <a class='hover:text-white transition' href='contact'>Contact</a>
+                <a class='hover:text-white transition' href='blog'>Blog</a>
+                <a class='hover:text-white transition' href='css-grid-cheat-sheet'>CSS Grid Cheat Sheet</a>
+                <a class='hover:text-white transition' href='glossary'>Glossary</a>
+            </div>
+            <p>&copy; 2026 Gridlock Holmes. All rights reserved.</p>
+        </div>
+    </footer>
 </body>
 </html>
